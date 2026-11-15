@@ -1,5 +1,6 @@
 import MoodChart from "./MoodChart";
 import EnergyChart from "./EnergyChart";
+import WaterIntake from "./WaterIntake";
 import "./Dashboard.css";
 
 export default function DashboardPage() {
@@ -18,7 +19,7 @@ export default function DashboardPage() {
             <div className="dashboard-grid">
                 <MoodChart />
                 <EnergyChart />
-
+                <WaterIntake />
                 <section
                     className="dashboard-panel"
                     aria-labelledby="recent-checkins-heading"

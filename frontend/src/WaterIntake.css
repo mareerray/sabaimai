@@ -1,0 +1,112 @@
+.water-intake {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.water-total {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.water-glasses {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+}
+
+.water-glass {
+    font-size: 3.75rem;
+    opacity: 0.25;
+    transition: opacity 0.2s ease;
+}
+
+.water-glass-filled {
+    opacity: 1;
+}
+
+
+.water-glasses {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.water-glass-image {
+    width: 70px;
+    height: auto;
+    display: block;
+    opacity: 0.25;
+    filter: grayscale(1);
+}
+
+.water-glass-image.is-filled {
+    opacity: 1;
+    filter: none;
+}
+
+.water-hint {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.water-add-button {
+    background: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.water-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.water-controls .water-adjust-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid var(--color-border, #ded5df);
+    border-radius: 50%;
+    background: var(--color-surface, #fffaf7);
+    color: var(--color-text, #51455e);
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.water-adjust-button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.water-adjust-button:focus-visible {
+    outline: 3px solid var(--color-primary, #a1d4da);
+    outline-offset: 3px;
+}
+
+.water-control-image {
+    display: block;
+    width: 48px;
+    height: auto;
+}
+
+.water-hint {
+    margin: 0;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-text-muted, #746b79);
+    line-height: 1.5;
+}
