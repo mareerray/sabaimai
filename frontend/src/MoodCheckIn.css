@@ -1,108 +1,130 @@
-.modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
+/* The standalone check-in panel */
+.checkin-page-panel {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
 }
 
-.modal-card {
-    background: var(--color-surface);
-    border-radius: 16px;
-    padding: 1.5rem;
-    max-width: 480px;
-    width: 90%;
-    position: relative;
-}
-
-.modal-close-button {
-    position: absolute;
-    top: 0px;
-    color: var(--color-text);
-    right: 0.8rem;
-    background: none !important;
-    border: none !important;
-    font-size: 2rem !important;
-    cursor: pointer;
+/* Keep sizing predictable within this component */
+.mood-checkin,
+.mood-checkin * {
+    box-sizing: border-box;
 }
 
 .mood-checkin {
-    margin-top: 2rem;
+    width: 100%;
+    margin: 0;
+    color: var(--color-text);
     text-align: center;
 }
 
-.mood-buttons {
+.mood-checkin h2 {
+    margin: 0 0 24px;
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    line-height: 1.2;
+}
+
+.mood-checkin form {
     display: flex;
-    gap: 0.5rem;
-    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Mood choices */
+.mood-checkin .mood-buttons {
+    display: flex;
     flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
 }
 
-.mood-buttons button {
-    padding: 0.75rem 1rem;
-    border: none;
+.mood-checkin .mood-buttons button {
+    min-height: 48px;
+    margin: 0;
+    padding: 12px 16px;
+
+    border: 1px solid var(--color-border);
     border-radius: 999px;
-    background: #fff;
+    background: #fffaf6;
+    color: inherit;
+
+    font: inherit;
     cursor: pointer;
 }
 
-.mood-buttons button.selected {
+.mood-checkin .mood-buttons button.selected {
+    border-color: var(--color-text);
     background: #f7d9c4;
 }
 
+/* Optional note */
 .mood-checkin textarea {
+    display: block;
     width: 100%;
-    max-width: 400px;
-    margin-top: 1rem;
-    padding: 0.75rem;
-    border-radius: 12px;
-    border: 1px solid #ddd;
+    max-width: none;
+    min-height: 120px;
+    margin: 0;
+    padding: 14px 16px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: #fffaf6;
+    color: inherit;
+
+    font: inherit;
+    line-height: 1.6;
+    resize: vertical;
 }
 
+/* Primary action */
 .mood-checkin button[type="submit"] {
-    margin-top: 1rem;
-    padding: 0.75rem 1.5rem;
-    border: none;
+    align-self: center;
+    min-height: 48px;
+    margin: 0;
+    padding: 12px 24px;
+
+    border: 1px solid var(--color-text);
     border-radius: 999px;
     background: #f7d9c4;
+    color: inherit;
+
+    font: inherit;
+    font-weight: 600;
     cursor: pointer;
 }
 
+.mood-checkin button:hover:not(:disabled) {
+    background: var(--color-primary-soft);
+}
+
+.mood-checkin button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.mood-checkin button:focus-visible,
+.mood-checkin textarea:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 4px;
+}
+
+.mood-checkin p {
+    line-height: 1.6;
+}
+
+/* Mobile layout */
 @media (max-width: 768px) {
-    .welcome-card {
-        padding: 1.5rem;
-    }
-
-    .welcome-content {
-        padding: 0;
-    }
-
-    .mood-checkin h2 {
-        margin-bottom: 0;
-    }
-
-    .mood-buttons {
+    .mood-checkin .mood-buttons {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.5rem;
-        scale: 0.9;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .welcome-card button,
-    .mood-buttons button {
+    .mood-checkin .mood-buttons button {
         width: 100%;
-        padding: 1rem;
-        font-size: 1rem;
-        margin-top: 0;
-    }
-
-    .mood-checkin textarea {
-        max-width: 100%;
     }
 
     .mood-checkin button[type="submit"] {
+        align-self: stretch;
         width: 100%;
     }
 }

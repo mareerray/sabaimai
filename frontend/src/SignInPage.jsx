@@ -4,7 +4,7 @@ import "./SignInPage.css";
 
 export default function SignInPage({ session }) {
     if (session) {
-        return <Navigate to="/" replace />;
+        return <Navigate to="/dashboard" replace />;
     }
 
     return (

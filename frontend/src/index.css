@@ -21,7 +21,7 @@
 
 /* Wallpaper controls */
 --wallpaper-blur: 0.7px;
---wallpaper-opacity: 0.95;
+--wallpaper-opacity: 0.85;
 --wallpaper-size: 650px;
 
   /* Typography */
@@ -41,18 +41,6 @@
 * {
   box-sizing: border-box;
 }
-
-/* body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-
-  background-color: var(--color-background);
-  background-image: url("/sabaimai-wallpaper.svg");
-  background-repeat: repeat;
-  background-size: 650px 650px;
-
-} */
 
 body {
   margin: 0;

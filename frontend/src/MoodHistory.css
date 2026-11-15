@@ -1,0 +1,74 @@
+.mood-history {
+    box-sizing: border-box;
+    width: min(100% - 32px, 760px);
+    margin: 24px auto 64px;
+    padding: clamp(20px, 4vw, 32px);
+
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.mood-history h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.mood-history p {
+    line-height: 1.6;
+}
+
+.mood-history-intro {
+    margin: 12px 0 24px;
+}
+
+.mood-history-list {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mood-history-entry {
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: #fffaf6;
+}
+
+.mood-history-entry-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+.mood-history-entry h3 {
+    margin: 0;
+    font-size: 1.125rem;
+}
+
+.mood-history-entry time {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.mood-history-note {
+    margin: 12px 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.history-retry {
+    min-height: 48px;
+    padding: 10px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+}

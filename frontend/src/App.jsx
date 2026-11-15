@@ -9,13 +9,14 @@ import {
 import { supabase } from "./supabaseClient";
 import SignInPage from "./SignInPage";
 import MoodCheckIn from "./MoodCheckIn";
+import AppLayout from "./AppLayout";
+import DashboardPage from "./DashboardPage";
 import { LogIn, LogOut } from "lucide-react";
 import "./App.css";
 
 function App() {
   const [session, setSession] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const [showCheckIn, setShowCheckIn] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [authError, setAuthError] = useState("");
 
@@ -27,22 +28,13 @@ function App() {
     } = supabase.auth.onAuthStateChange((event, currentSession) => {
       setSession(currentSession);
       setAuthLoading(false);
-
-      if (event === "SIGNED_OUT") {
-        setShowCheckIn(false);
-      }
     });
 
     return () => subscription.unsubscribe();
   }, []);
 
   function handleCheckIn() {
-    if (!session) {
-      navigate("/signin");
-      return;
-    }
-
-    setShowCheckIn(true);
+    navigate(session ? "/check-in" : "/signin");
   }
 
   async function handleSignOut() {
@@ -56,7 +48,6 @@ function App() {
         throw error;
       }
 
-      setShowCheckIn(false);
       navigate("/signin", { replace: true });
     } catch {
       setAuthError("Couldn't sign out just now. Please try again.");
@@ -81,7 +72,8 @@ function App() {
           <>
             {/* ===== SabaiMai header ===== */}
             <header className="app-header">
-              <h1 className="app-title">SabaiMai</h1>
+              <h1 className="app-title">
+                <Link to="/"></Link>SabaiMai</h1>
 
               {session ? (
                 <button
@@ -97,7 +89,7 @@ function App() {
                 </button>
               ) : (
                 <Link
-                  to="/signin"                  className="auth-icon-button"
+                  to="/signin" className="auth-icon-button"
                   aria-label="Sign in"
                   title="Sign in"
                 >
@@ -134,32 +126,6 @@ function App() {
                 </div>
               </main>
             </div>
-
-            {/* Check-in modal */}
-            {showCheckIn && session && (
-              <div
-                className="modal-overlay"
-                onClick={() => setShowCheckIn(false)}
-              >
-                <div
-                  className="modal-card"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <button
-                    type="button"
-                    className="modal-close-button"
-                    onClick={() => setShowCheckIn(false)}
-                    aria-label="Close"
-                  >
-                    ×
-                  </button>
-
-                  <MoodCheckIn
-                    onClose={() => setShowCheckIn(false)}
-                  />
-                </div>
-              </div>
-            )}
           </>
         }
       />
@@ -168,6 +134,29 @@ function App() {
         path="/signin"
         element={<SignInPage session={session} />}
       />
+      <Route
+        element={
+          <AppLayout
+            session={session}
+            onSignOut={handleSignOut}
+            signingOut={signingOut}
+            authError={authError}
+          />
+        }
+      >
+        <Route path="/dashboard" element={<DashboardPage />} />
+
+        <Route
+          path="/check-in"
+          element={
+            <section className="dashboard-panel checkin-page-panel">
+              <MoodCheckIn
+                onClose={() => navigate("/dashboard")}
+              />
+            </section>
+          }
+        />
+      </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
