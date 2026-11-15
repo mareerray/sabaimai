@@ -1,0 +1,320 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="900"
+    height="900"
+    viewBox="0 0 900 900"
+    fill="none"
+>
+    <title>Tulenkki realistic floral moon wallpaper</title>
+
+    <desc>
+        A cute, softly realistic floral wallpaper with wildflowers,
+        curved leaves, delicate buds, honey-gold crescent moons,
+        and tiny stars on a transparent background.
+    </desc>
+
+    <defs>
+        <!-- Realistic wildflower -->
+        <g
+            id="flower"
+            stroke="#7a6a7c"
+            stroke-width="1.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        >
+            <path d="M0 4 Q-9 36 2 70" />
+
+            <path
+                d="M0 42 Q-20 38 -21 23 Q-4 24 0 42Z"
+                fill="#e3d9e0"
+            />
+
+            <path
+                d="M0 55 Q18 53 20 38 Q5 38 0 55Z"
+                fill="#d8c8d1"
+            />
+
+            <path
+                d="M0 65 Q-14 66 -16 54 Q-2 52 0 65Z"
+                fill="#e3d9e0"
+            />
+
+            <!-- Outer petals -->
+            <g fill="#e3d9e0">
+                <path d="M0 -4 Q-10 -19 -2 -26 Q7 -20 0 -4Z" />
+                <path
+                    d="M0 -4 Q-10 -19 -2 -26 Q7 -20 0 -4Z"
+                    transform="rotate(72)"
+                />
+                <path
+                    d="M0 -4 Q-10 -19 -2 -26 Q7 -20 0 -4Z"
+                    transform="rotate(144)"
+                />
+                <path
+                    d="M0 -4 Q-10 -19 -2 -26 Q7 -20 0 -4Z"
+                    transform="rotate(216)"
+                />
+                <path
+                    d="M0 -4 Q-10 -19 -2 -26 Q7 -20 0 -4Z"
+                    transform="rotate(288)"
+                />
+            </g>
+
+            <!-- Inner petals -->
+            <g fill="#d8c8d1">
+                <path
+                    d="M0 -3 Q-6 -13 -1 -18 Q5 -13 0 -3Z"
+                    transform="rotate(36)"
+                />
+                <path
+                    d="M0 -3 Q-6 -13 -1 -18 Q5 -13 0 -3Z"
+                    transform="rotate(108)"
+                />
+                <path
+                    d="M0 -3 Q-6 -13 -1 -18 Q5 -13 0 -3Z"
+                    transform="rotate(180)"
+                />
+                <path
+                    d="M0 -3 Q-6 -13 -1 -18 Q5 -13 0 -3Z"
+                    transform="rotate(252)"
+                />
+                <path
+                    d="M0 -3 Q-6 -13 -1 -18 Q5 -13 0 -3Z"
+                    transform="rotate(324)"
+                />
+            </g>
+
+            <circle r="3.4" fill="#c99a55" />
+            <circle r="1.2" fill="#a97e4a" />
+        </g>
+
+        <!-- Natural leafy branch -->
+        <g
+            id="branch"
+            stroke="#6f7a66"
+            stroke-width="1.35"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        >
+            <path d="M0 88 Q17 42 5 0" />
+
+            <path
+                d="M7 54 Q-15 46 -14 29 Q1 33 7 54Z"
+                fill="#d6d8c8"
+            />
+
+            <path
+                d="M8 37 Q25 29 24 14 Q9 19 8 37Z"
+                fill="#c9d0bd"
+            />
+
+            <path
+                d="M4 70 Q23 69 26 54 Q9 55 4 70Z"
+                fill="#d6d8c8"
+            />
+
+            <path
+                d="M3 80 Q-17 77 -21 62 Q-6 61 3 80Z"
+                fill="#c9d0bd"
+            />
+
+            <path d="M2 24 Q-10 18 -12 8 Q-1 11 2 24Z" fill="#d6d8c8" />
+        </g>
+
+        <!-- Soft crescent moon -->
+        <g
+            id="moon"
+            stroke="#a98a52"
+            stroke-width="1.35"
+            stroke-linejoin="round"
+        >
+            <path
+                d="M18 -26
+           A30 30 0 1 0 18 26
+           A27 27 0 0 1 18 -26Z"
+                fill="#f0dcae"
+            />
+
+            <path
+                d="M14 -20
+           A23 23 0 0 0 14 20
+           A20 20 0 0 1 14 -20Z"
+                fill="#e6c98b"
+                opacity="0.55"
+            />
+        </g>
+
+        <!-- Tiny star -->
+        <g
+            id="star"
+            stroke="#a98a52"
+            stroke-width="1.15"
+            stroke-linejoin="round"
+        >
+            <path
+                d="M0 -6
+           Q0.8 -0.8 5.5 0
+           Q0.8 0.8 0 6
+           Q-0.8 0.8 -5.5 0
+           Q-0.8 -0.8 0 -6Z"
+                fill="#f0dcae"
+            />
+        </g>
+
+        <!-- Realistic bud -->
+        <g
+            id="bud"
+            stroke="#7a6a7c"
+            stroke-width="1.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        >
+            <path d="M0 60 Q11 26 3 0" />
+
+            <path
+                d="M5 33 Q-8 23 -12 25 Q-6 33 5 33Z"
+                fill="#e3d9e0"
+            />
+
+            <path
+                d="M6 22 Q18 13 21 16 Q14 23 6 22Z"
+                fill="#d8c8d1"
+            />
+
+            <path
+                d="M2 47 Q13 46 15 34 Q6 36 2 47Z"
+                fill="#e3d9e0"
+            />
+
+            <path
+                d="M3 0 Q-5 -7 -2 -13 Q6 -10 3 0Z"
+                fill="#d8c8d1"
+            />
+
+            <path
+                d="M3 0 Q11 -6 14 -2 Q9 5 3 0Z"
+                fill="#e3d9e0"
+            />
+        </g>
+
+        <!-- Curved petal -->
+        <g
+            id="petal"
+            stroke="#b78b93"
+            stroke-width="1.2"
+            stroke-linecap="round"
+        >
+            <path
+                d="M0 0 Q-15 -18 -7 -27 Q6 -24 0 0Z"
+                fill="#e9cbd0"
+            />
+
+            <path
+                d="M0 0 Q-8 -10 -5 -18"
+                opacity="0.5"
+            />
+        </g>
+    </defs>
+
+    <!-- Scattered motifs -->
+    <g>
+        <use
+            href="#flower"
+            transform="translate(118 126) rotate(-18)"
+        />
+
+        <use
+            href="#moon"
+            transform="translate(428 102) rotate(17) scale(.85)"
+        />
+
+        <use
+            href="#bud"
+            transform="translate(728 141) rotate(22)"
+        />
+
+        <use
+            href="#branch"
+            transform="translate(293 279) rotate(-24)"
+        />
+
+        <use
+            href="#flower"
+            transform="translate(608 336) rotate(18) scale(.8)"
+        />
+
+        <use
+            href="#moon"
+            transform="translate(127 474) rotate(-15) scale(.7)"
+        />
+
+        <use
+            href="#branch"
+            transform="translate(787 477) rotate(19)"
+        />
+
+        <use
+            href="#bud"
+            transform="translate(404 528) rotate(-18) scale(1.05)"
+        />
+
+        <use
+            href="#flower"
+            transform="translate(214 743) rotate(12) scale(.9)"
+        />
+
+        <use
+            href="#moon"
+            transform="translate(605 726) rotate(12) scale(.85)"
+        />
+
+        <use
+            href="#branch"
+            transform="translate(798 772) rotate(-29) scale(.8)"
+        />
+
+        <use
+            href="#petal"
+            transform="translate(245 94) rotate(38)"
+        />
+
+        <use
+            href="#petal"
+            transform="translate(519 214) rotate(-32) scale(.7)"
+        />
+
+        <use
+            href="#petal"
+            transform="translate(75 706) rotate(60) scale(.8)"
+        />
+
+        <use
+            href="#petal"
+            transform="translate(528 849) rotate(18)"
+        />
+
+        <use
+            href="#petal"
+            transform="translate(832 291) rotate(-40) scale(.7)"
+        />
+
+        <g opacity="0.7">
+            <use href="#star" transform="translate(478 76) scale(.7)" />
+            <use href="#star" transform="translate(392 163) scale(.5)" />
+            <use href="#star" transform="translate(671 688) scale(.8)" />
+            <use href="#star" transform="translate(163 434) scale(.6)" />
+            <use href="#star" transform="translate(538 473) scale(.6)" />
+            <use href="#star" transform="translate(338 791) scale(.5)" />
+        </g>
+
+        <g fill="#9a8a9d" opacity="0.4">
+            <circle cx="67" cy="296" r="1.7" />
+            <circle cx="356" cy="411" r="2.1" />
+            <circle cx="690" cy="268" r="1.7" />
+            <circle cx="844" cy="644" r="2.1" />
+            <circle cx="307" cy="642" r="1.7" />
+            <circle cx="456" cy="733" r="1.7" />
+            <circle cx="740" cy="64" r="1.7" />
+        </g>
+    </g>
+</svg>

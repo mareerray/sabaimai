@@ -30,7 +30,7 @@ function App() {
   }
 
   return (
-    <main>
+    <main className="welcome-card">
       <h1>SabaiMai</h1>
       <p>A gentle beginning.</p>
 
@@ -38,9 +38,17 @@ function App() {
         {isLoading ? "Connecting…" : "Check backend connection"}
       </button>
 
-      <p role="status">{message}</p>
+      <p 
+        role="status"
+        className={message ? "connection-message" : undefined}
+      >
+        {message}
+      </p>
 
-      {error && <p role="alert">{error}</p>}
+      {error && 
+      <p role="alert" className="error-message">
+        {error}
+      </p>}
     </main>
   );
 }

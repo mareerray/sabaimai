@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" fill="none">
+<title>SabaiMai lavender moon and wildflower wallpaper</title>
+<desc>Airy scattered lavender wildflowers, honey crescent moons, dusty rose petals and delicate botanical sprigs on a transparent background. A repeatable square wallpaper tile.</desc>
+<defs>
+<g id="flower" stroke="#827296" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 5Q-8 39 3 78M0 50Q-23 46-23 29Q-4 30 0 50M0 64Q21 61 23 45Q5 44 0 64"/>
+<g fill="#cec4df">{petals}</g><circle r="4" fill="#e9bd62"/>
+</g>
+<g id="sprig" stroke="#827296" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 72Q15 33 4 0"/>
+<path d="M8 43Q-15 34-13 17Q4 22 8 43Z" fill="#e5ddeb"/>
+<path d="M9 28Q27 20 25 5Q9 9 9 28Z" fill="#cec4df"/>
+<path d="M3 60Q25 59 28 43Q9 43 3 60Z" fill="#e5ddeb"/>
+</g>
+<g id="moon" stroke="#b29559" stroke-width="1.7" stroke-linejoin="round"><path d="M20-28A33 33 0 1 0 20 28A30 30 0 0 1 20-28Z" fill="#f3dfad"/></g>
+<g id="star" stroke="#b29559" stroke-width="1.5" stroke-linejoin="round"><path d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8Z" fill="#f3dfad"/></g>
+<g id="bud" stroke="#827296" stroke-width="1.5" stroke-linecap="round"><path d="M0 58Q12 25 3 0M6 34Q-7 23-11 25M7 23Q19 14 22 17"/><ellipse cx="2" cy="-2" rx="5" ry="9" fill="#deaaa6" transform="rotate(-15 2 -2)"/><ellipse cx="-12" cy="23" rx="4" ry="7" fill="#e6c5cd" transform="rotate(-40 -12 23)"/><ellipse cx="23" cy="14" rx="4" ry="7" fill="#cec4df" transform="rotate(35 23 14)"/></g>
+<g id="petal" stroke="#b78b93" stroke-width="1.3"><path d="M0 0Q-17-19-8-28Q6-26 0 0Z" fill="#e9cbd0"/></g>
+</defs>
+<g opacity="0.78">
+<use href="#flower" transform="translate(115 125) rotate(-17)"/>
+<use href="#moon" transform="translate(424 103) rotate(18) scale(.85)"/>
+<use href="#bud" transform="translate(727 140) rotate(23)"/>
+<use href="#sprig" transform="translate(291 278) rotate(-24)"/>
+<use href="#flower" transform="translate(606 334) rotate(18) scale(.8)"/>
+<use href="#moon" transform="translate(126 473) rotate(-15) scale(.68)"/>
+<use href="#sprig" transform="translate(785 476) rotate(19)"/>
+<use href="#bud" transform="translate(402 526) rotate(-18) scale(1.1)"/>
+<use href="#flower" transform="translate(212 741) rotate(12) scale(.9)"/>
+<use href="#moon" transform="translate(603 724) rotate(12) scale(.85)"/>
+<use href="#sprig" transform="translate(796 770) rotate(-29) scale(.8)"/>
+<use href="#petal" transform="translate(243 93) rotate(38)"/>
+<use href="#petal" transform="translate(517 212) rotate(-32) scale(.7)"/>
+<use href="#petal" transform="translate(74 704) rotate(60) scale(.8)"/>
+<use href="#petal" transform="translate(526 847) rotate(18)"/>
+<use href="#petal" transform="translate(830 289) rotate(-40) scale(.7)"/>
+</g>
+<g opacity="0.62">
+<use href="#star" transform="translate(476 74) scale(.7)"/>
+<use href="#star" transform="translate(390 161) scale(.5)"/>
+<use href="#star" transform="translate(669 686) scale(.8)"/>
+<use href="#star" transform="translate(161 432) scale(.6)"/>
+<use href="#star" transform="translate(536 471) scale(.6)"/>
+<use href="#star" transform="translate(336 789) scale(.5)"/>
+</g>
+<g fill="#b39cc7" opacity="0.5">
+<circle cx="65" cy="294" r="2"/><circle cx="354" cy="409" r="2.5"/><circle cx="688" cy="266" r="2"/><circle cx="842" cy="642" r="2.5"/><circle cx="305" cy="640" r="2"/><circle cx="454" cy="731" r="2"/><circle cx="738" cy="62" r="2"/>
+</g>
+</svg>
