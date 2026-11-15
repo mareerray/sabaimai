@@ -1,61 +1,307 @@
-#root {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
+html {
+  min-height: 100%;
 }
 
-.welcome-card {
+body {
+  margin: 0;
+  min-width: 0;
+}
+
+#root {
   width: 100%;
-  max-width: 30rem;
-  padding: clamp(1.5rem, 5vw, 3rem);
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+.welcome-scene,
+.welcome-scene * {
+  box-sizing: border-box;
+}
+
+/* Full-screen frame */
+.welcome-scene {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  /* Crop decoration horizontally, not page content vertically */
+  overflow-x: clip;
+
+  /* Reset the previous proportional-scene settings */
+  aspect-ratio: auto;
+  container-type: normal;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  padding: 48px clamp(24px, 8vw, 160px);
+}
+
+/* Large artwork: no longer shrinks to the phone's width */
+.app-logo {
+  position: absolute;
+  z-index: 2;
+
+  top: 50%;
+  bottom: auto;
+
+  /* Position relative to a centered, landscape-sized canvas */
+  left: calc(50% - max(50vw, 75.83vh));
+  left: calc(50% - max(50vw, 75.83dvh));
+
+  width: auto;
+  height: 105vh;
+  height: 105dvh;
+  max-width: none;
+
+  transform: translateY(-45%);
+  opacity: 0.9;
+
+  object-fit: contain;
+  margin: 0;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/*
+ * The card itself is a positioning wrapper.
+ * Its lavender background is drawn separately below.
+ */
+.welcome-card {
+  position: static;
+  z-index: auto;
+
+  width: min(420px, 38vw);
+  height: auto;
+  max-width: none;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+
+  text-align: center;
+}
+
+/* Large decorative panel behind both illustration and text */
+.welcome-card::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+
+  left: 36%;
+  right: 3%;
+  top: 10%;
+  bottom: 8%;
+
   border: 1px solid var(--color-border);
   border-top: 6px solid var(--color-secondary);
-  border-radius: 1.5rem;
+  border-radius: 24px;
+
   background-color: var(--color-surface);
+
   box-shadow: 0 12px 32px rgb(81 68 95 / 10%);
-  text-align: center;
+
+  pointer-events: none;
+}
+
+/* Text stays above the decorative layers */
+.welcome-content {
+  position: relative;
+  z-index: 3;
+
+  width: 100%;
+  margin: 0;
+  padding: 24px 0;
 }
 
 .welcome-card h1 {
   margin: 0;
-  font-size: clamp(2rem, 8vw, 3rem);
+  font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 600;
+  line-height: 1.15;
   letter-spacing: -0.04em;
 }
 
+.welcome-content > p {
+  margin: 24px 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
 .welcome-card button {
-  margin-top: 1rem;
-  padding: 0.875rem 1.25rem;
-  border: 2px solid var(--color-primary-strong);
+  max-width: 100%;
+  margin-top: 28px;
+  padding: 14px 20px;
+
   border: 2px solid var(--color-text);
   background-color: var(--color-primary);
   color: var(--color-text);
+
+  font-family: inherit;
+  font-size: 1rem;
   font-weight: 600;
+  line-height: 1.4;
+  white-space: normal;
+  cursor: pointer;
 }
 
 .welcome-card button:hover:not(:disabled) {
   background-color: var(--color-primary-hover);
-  border-color: var(--color-text);
 }
 
 .welcome-card button:disabled {
   background-color: var(--color-primary-soft);
   border-color: var(--color-border);
   color: var(--color-text);
+  cursor: wait;
+}
+
+.welcome-content .connection-message,
+.welcome-content .error-message {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
 }
 
 .connection-message {
-  margin-top: 1.5rem;
-  padding: 1rem;
-  border-radius: 0.75rem;
   background-color: var(--color-primary-soft);
 }
 
 .error-message {
-  margin-top: 1.5rem;
-  padding: 1rem;
-  border-radius: 0.75rem;
   background-color: var(--color-secondary-soft);
   color: var(--color-error);
+}
+
+/* Narrow screens: protect the content, crop the artwork */
+@media (max-width: 760px) {
+  .welcome-scene {
+    justify-content: center;
+    padding: 40px 24px;
+  }
+
+  .welcome-card {
+    width: min(100%, 380px);
+  }
+
+  .welcome-card::before {
+    left: 12px;
+    right: 12px;
+  }
+
+  /*
+   * A solid backing keeps the text readable where
+   * the cropped illustration passes behind it.
+   */
+  .welcome-content {
+    padding: 28px 20px;
+    border-radius: 20px;
+    bottom: -60px;
+    scale: 0.9;
+    /* background-color: rgb(81 68 95 / 30%); */
+    color: var(--color-primary-soft);
+  }
+}
+
+.welcome-content .welcome-tagline {
+  margin-top: 18px;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.welcome-content .welcome-description {
+  max-width: 34ch;
+  margin: 20px auto 0;
+  font-size: 1rem;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.welcome-content .welcome-reassurance {
+  margin-top: 20px;
+  font-size: 0.9375rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* ----------- */
+
+/* Give the text a clear, solid background */
+.welcome-scene .welcome-content {
+  position: relative;
+  z-index: 3;
+
+  padding: 28px 24px;
+  border-radius: 20px;
+  color: #352d40;
+}
+
+/* Heading */
+.welcome-scene .welcome-content h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  color: #352d40;
+}
+
+/* Main welcome text */
+.welcome-scene .welcome-content .welcome-tagline {
+  margin: 20px 0 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #352d40;
+}
+
+.welcome-scene .welcome-content .welcome-description {
+  max-width: 32ch;
+  margin: 20px auto 0;
+
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #352d40;
+}
+
+.welcome-scene .welcome-content .welcome-reassurance {
+  margin: 20px 0 0;
+
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #352d40;
+}
+
+/* Keep the button readable too */
+.welcome-scene .welcome-content button {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+/* Preserve space for text on narrow screens */
+@media (max-width: 760px) {
+  .welcome-scene {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .welcome-scene .welcome-content {
+    padding: 24px 18px;
+  }
+
+  /* .welcome-card::before{
+    background-color: transparent;
+  } */
 }

@@ -30,26 +30,47 @@ function App() {
   }
 
   return (
-    <main className="welcome-card">
-      <h1>SabaiMai</h1>
-      <p>A gentle beginning.</p>
+    <div className="welcome-scene">
+      <img
+        src="/sabaimai-logo.png"
+        alt=""
+        aria-hidden="true"
+        className="app-logo"
+      />
 
-      <button onClick={checkConnection} disabled={isLoading}>
-        {isLoading ? "Connecting…" : "Check backend connection"}
-      </button>
+      <main className="welcome-card">
+        <div className="welcome-content">
+          <h1>SabaiMai</h1>
+          <p>A gentle beginning.</p>
 
-      <p 
-        role="status"
-        className={message ? "connection-message" : undefined}
-      >
-        {message}
-      </p>
+          <p className="welcome-description">
+            A little space for you, through the changes of perimenopause.
+            Pause, notice how you feel, and take each day at your own pace.
+          </p>
 
-      {error && 
-      <p role="alert" className="error-message">
-        {error}
-      </p>}
-    </main>
+          <p className="welcome-reassurance">
+            You don’t need to have it all figured out.
+          </p>
+
+          <button onClick={checkConnection} disabled={isLoading}>
+            {isLoading ? "Connecting…" : "Check backend connection"}
+          </button>
+
+          <p
+            role="status"
+            className={message ? "connection-message" : undefined}
+          >
+            {message}
+          </p>
+
+          {error && (
+            <p role="alert" className="error-message">
+              {error}
+            </p>
+          )}
+        </div>
+      </main>
+    </div>
   );
 }
 
