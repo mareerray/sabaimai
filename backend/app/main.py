@@ -20,8 +20,9 @@ SUPABASE_PUBLISHABLE_KEY = os.environ["SUPABASE_PUBLISHABLE_KEY"]
 bearer = HTTPBearer(auto_error=False)
 
 
-class MoodLogCreate(BaseModel):
+class CheckInCreate(BaseModel):
     mood: int = Field(ge=1, le=5)
+    energy: int | None = Field(default=None, ge=1, le=5)
     note: str | None = None
 
 
@@ -93,15 +94,15 @@ def health_check():
 
 # # =========== GET ENDPOINTS ===========
 
-@app.get("/mood-logs")
-def list_mood_logs(
+@app.get("/check_ins")
+def list_check_ins(
     user_id: UUID = Depends(get_current_user_id),
 ):
     with engine.connect() as conn:
         result = conn.execute(
             text("""
-                SELECT id, mood, note, created_at
-                FROM public.mood_logs
+                SELECT id, mood, energy, note, created_at
+                FROM public.check_ins
                 WHERE user_id = :user_id
                 ORDER BY created_at DESC
             """),
@@ -113,91 +114,25 @@ def list_mood_logs(
 
 # # =========== POST ENDPOINTS ===========
 
-@app.post("/mood-logs")
-def create_mood_log(
-    log: MoodLogCreate,
+@app.post("/check_ins")
+def create_check_in(
+    log: CheckInCreate,
     user_id: UUID = Depends(get_current_user_id),
 ):
     with engine.begin() as conn:
         result = conn.execute(
             text("""
-                INSERT INTO public.mood_logs (user_id, mood, note)
-                VALUES (:user_id, :mood, :note)
-                RETURNING id, mood, note, created_at
+                INSERT INTO public.check_ins (user_id, mood, energy, note)
+                VALUES (:user_id, :mood, :energy, :note)
+                RETURNING id, mood, energy, note, created_at
             """),
             {
                 "user_id": user_id,
                 "mood": log.mood,
+                "energy": log.energy,
                 "note": log.note,
             },
         )
 
         return dict(result.mappings().one())
-
-# from fastapi import FastAPI  # pyright: ignore[reportMissingImports]
-# from fastapi.middleware.cors import CORSMiddleware  # pyright: ignore[reportMissingImports]
-# from sqlalchemy import text
-# from .database import engine
-# from pydantic import BaseModel  # pyright: ignore[reportMissingImports]
-# from typing import Optional  # pyright: ignore[reportMissingImports]
-# from fastapi.middleware.cors import CORSMiddleware
-
-# # When someone sends a mood log, it must have a mood number. The note is optional and can be left out.
-# class MoodLogCreate(BaseModel):
-#     mood: int
-#     note: Optional[str] = None
-
-# app = FastAPI(title="SabaiMai API")
-
-# app.add_middleware(
-#     CORSMiddleware,
-#     allow_origins=["http://localhost:5173"],
-#     allow_credentials=True,
-#     allow_methods=["*"],
-#     allow_headers=["*"],
-# )
-
-# @app.get("/api/health")
-# def health_check():
-#     return {
-#         "status": "ok",
-#         "message": "Sabai mai? Your backend is connected.",
-#     }
-
-# @app.get("/db-check")
-# def db_check():
-#     with engine.connect() as conn:
-#         result = conn.execute(text("SELECT 1"))
-#         return {"database": "connected", "result": result.scalar()}
-    
-# # =========== GET ENDPOINTS ===========
-
-# @app.get("/mood-logs")
-# def list_mood_logs():
-#     with engine.connect() as conn:
-#         result = conn.execute(
-#             text("""
-#                 SELECT id, mood, note, created_at
-#                 FROM mood_logs
-#                 ORDER BY created_at DESC
-#             """)
-#         )
-#         rows = result.mappings().all()
-#         return [dict(r) for r in rows]
-
-# # =========== POST ENDPOINTS ===========
-
-# @app.post("/mood-logs")
-# def create_mood_log(log: MoodLogCreate):
-#     with engine.begin() as conn:
-#         result = conn.execute(
-#             text("""
-#                 INSERT INTO mood_logs (mood, note)
-#                 VALUES (:mood, :note)
-#                 RETURNING id, mood, note, created_at
-#             """),
-#             {"mood": log.mood, "note": log.note}
-#         )
-#         row = result.mappings().one()
-#         return dict(row)
 

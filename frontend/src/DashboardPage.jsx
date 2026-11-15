@@ -1,3 +1,7 @@
+import MoodChart from "./MoodChart";
+import EnergyChart from "./EnergyChart";
+import "./Dashboard.css";
+
 export default function DashboardPage() {
     return (
         <section aria-labelledby="dashboard-heading">
@@ -12,16 +16,8 @@ export default function DashboardPage() {
             </div>
 
             <div className="dashboard-grid">
-                <section
-                    className="dashboard-panel dashboard-panel-wide"
-                    aria-labelledby="mood-pattern-heading"
-                >
-                    <h2 id="mood-pattern-heading">Mood over time</h2>
-                    <p>
-                        This is where we'll connect your mood chart, with a choice
-                        of the last 7 or 30 days.
-                    </p>
-                </section>
+                <MoodChart />
+                <EnergyChart />
 
                 <section
                     className="dashboard-panel"
