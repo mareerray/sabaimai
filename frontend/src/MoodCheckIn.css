@@ -1,0 +1,107 @@
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-card {
+    background: var(--color-surface);
+    border-radius: 16px;
+    padding: 1.5rem;
+    max-width: 480px;
+    width: 90%;
+    position: relative;
+}
+
+.modal-close-button {
+    position: absolute;
+    top: -20px;
+    right: 0.8rem;
+    background: none !important;
+    border: none !important;
+    font-size: 2rem !important;
+    cursor: pointer;
+}
+
+.mood-checkin {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.mood-buttons {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.mood-buttons button {
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 999px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.mood-buttons button.selected {
+    background: #f7d9c4;
+}
+
+.mood-checkin textarea {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+}
+
+.mood-checkin button[type="submit"] {
+    margin-top: 1rem;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 999px;
+    background: #f7d9c4;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .welcome-card {
+        padding: 1.5rem;
+    }
+
+    .welcome-content {
+        padding: 0;
+    }
+
+    .mood-checkin h2 {
+        margin-bottom: 0;
+    }
+
+    .mood-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+        scale: 0.9;
+    }
+
+    .welcome-card button,
+    .mood-buttons button {
+        width: 100%;
+        padding: 1rem;
+        font-size: 1rem;
+        margin-top: 0;
+    }
+
+    .mood-checkin textarea {
+        max-width: 100%;
+    }
+
+    .mood-checkin button[type="submit"] {
+        width: 100%;
+    }
+}
