@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { supabase } from "./supabaseClient";
 import "./MoodCheckIn.css";
 
 const MOODS = [
@@ -9,27 +10,59 @@ const MOODS = [
     { value: 5, label: "Great" },
 ];
 
-export default function MoodCheckIn({onClose}) {
+export default function MoodCheckIn({ onClose }) {
     const [mood, setMood] = useState(null);
     const [note, setNote] = useState("");
     const [saved, setSaved] = useState(false);
+    const [error, setError] = useState("");
+    const [isSaving, setIsSaving] = useState(false);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        const response = await fetch(`${import.meta.env.VITE_API_URL}/mood-logs`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ mood, note }),
-        });
-        console.log("status:", response.status);
-        if (response.ok) {
+
+        if (mood === null || isSaving || saved) return;
+
+        setError("");
+        setIsSaving(true);
+
+        try {
+            const { data, error: sessionError } =
+                await supabase.auth.getSession();
+
+            if (sessionError || !data.session) {
+                setError("Please sign in again before saving.");
+                return;
+            }
+
+            const response = await fetch(
+                `${import.meta.env.VITE_API_URL}/mood-logs`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${data.session.access_token}`,
+                    },
+                    body: JSON.stringify({ mood, note }),
+                }
+            );
+
+            if (!response.ok) {
+                setError(
+                    response.status === 401
+                        ? "Your session has expired. Please sign in again."
+                        : "We couldn't save your check-in. Please try again."
+                );
+                return;
+            }
+
             setSaved(true);
-            setTimeout(() => {
-                onClose();
-            }, 1500);
+            setTimeout(() => onClose(), 1500);
+        } catch {
+            setError("Couldn't connect. Your check-in hasn't been confirmed saved.");
+        } finally {
+            setIsSaving(false);
         }
     };
-
     return (
         <section className="mood-checkin">
             <h2>Sabai mai?</h2>
@@ -51,11 +84,12 @@ export default function MoodCheckIn({onClose}) {
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                 />
-                <button onClick={handleSubmit} type="submit" disabled={mood === null}>
-                    Save check-in
+                <button type="submit" disabled={mood === null || isSaving || saved}>
+                    {isSaving ? "Saving…" : saved ? "Saved" : "Save check-in"}
                 </button>
             </form>
             {saved && <p>Thanks for checking in 💛.</p>}
+            {error && <p role="alert">{error}</p>}
         </section>
     );
 }
