@@ -1,0 +1,29 @@
+.signin-page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+}
+
+.signin-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 460px;
+    padding: clamp(24px, 5vw, 40px);
+    border: 1px solid var(--color-border);
+    border-top: 6px solid var(--color-secondary);
+    border-radius: 24px;
+    background: var(--color-surface);
+    box-shadow: 0 12px 32px rgb(81 68 95 / 10%);
+}
+
+.signin-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 24px;
+    color: var(--color-text);
+    text-underline-offset: 4px;
+}

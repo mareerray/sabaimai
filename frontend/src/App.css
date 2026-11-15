@@ -344,10 +344,13 @@ body {
   }
 }
 
+/* ============ App header ============== */
+
 .app-header {
   display: flex;
   justify-content: flex-end;
   padding: 0 1rem;
+  margin-right: 1rem;
 }
 
 .app-title {
@@ -355,4 +358,87 @@ body {
   font-weight: 600;
   color: #352d40;
   margin-right: 20px;
+}
+
+.app-header {
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.app-header .app-title {
+  margin-right: 0;
+}
+
+.sign-in-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-decoration: none;
+}
+
+.sign-in-link:hover {
+  background: var(--color-primary-soft);
+}
+
+.sign-out-button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sign-out-button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.auth-icon-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.auth-icon-button:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+}
+
+.auth-icon-button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+.auth-icon-button:disabled {
+  opacity: 0.55;
+  cursor: wait;
 }

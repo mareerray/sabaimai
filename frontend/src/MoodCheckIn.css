@@ -19,7 +19,8 @@
 
 .modal-close-button {
     position: absolute;
-    top: -20px;
+    top: 0px;
+    color: var(--color-text);
     right: 0.8rem;
     background: none !important;
     border: none !important;
