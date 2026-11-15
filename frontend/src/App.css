@@ -120,7 +120,7 @@ body {
 .welcome-content {
   position: relative;
   z-index: 3;
-
+  background-color: var(--color-surface-blur);
   width: 100%;
   margin: 0;
   padding: 24px 0;
@@ -242,7 +242,7 @@ body {
   position: relative;
   z-index: 3;
 
-  padding: 28px 44px;
+  padding: 28px 64px;
   border-radius: 20px;
   color: #352d40;
 }
@@ -267,7 +267,7 @@ body {
   max-width: 32ch;
   margin: 20px auto 0;
 
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   font-weight: 400;
   line-height: 1.7;
   color: #352d40;
@@ -296,18 +296,47 @@ body {
 
 /* Preserve space for text on narrow screens */
 @media (max-width: 760px) {
+  .app-header {
+    padding: 0;
+  }
+
   .welcome-scene {
-    padding-right: 16px;
-    padding-left: 16px;
+    padding-right: 26px;
+    padding-left: 26px;
   }
 
   .welcome-scene .welcome-content {
-    padding: 10px 18px;
-    margin-top: -26%;
+    padding:28px 28px;
+    margin-top: 30%;
+    margin-left: -15%;
+    height: 330px;
+    width: 400px;
   }
 
   .welcome-content {
     scale:0.8;
+    padding: 20px 16px;
+    background-color: var(--color-surface-blur);
+  }
+
+  .welcome-card button, .mood-buttons button {
+    margin-top: 20px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 960px) {
+  .welcome-scene {
+    padding-right: calc(3% + 16px);
+    padding-left: 16px;
+  }
+
+  .welcome-scene .welcome-content {
+    margin-top: -26%;
+  }
+
+  .welcome-content {
+    background-color: var(--color-surface-blur);
+    scale: 1.1;
   }
 
   .welcome-card button, .mood-buttons button {
