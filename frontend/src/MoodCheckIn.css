@@ -169,3 +169,36 @@
         width: 100%;
     }
 }
+
+.bleeding-heading {
+    margin-top: 1.5rem;
+    margin-bottom: 0 !important;
+}
+
+.bleeding-text {
+    margin-top: 0;
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.bleeding-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1rem;
+}
+
+.bleeding-button {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid #e8d5c8;
+    background: #fdf7f2;
+    color: #5c4a40;
+}
+
+.bleeding-button-selected {
+    background: #f2b8a0;
+    border-color: #e28f7a;
+}

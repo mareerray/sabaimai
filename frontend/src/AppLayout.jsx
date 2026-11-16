@@ -38,6 +38,7 @@ export default function AppLayout({
 
             <nav className="member-nav" aria-label="App navigation">
                 <NavLink to="/dashboard">Dashboard</NavLink>
+                <NavLink to="/cycle">Cycle</NavLink>
                 <NavLink to="/check-in">Check in</NavLink>
             </nav>
 

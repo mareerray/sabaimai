@@ -10,6 +10,21 @@ const MOODS = [
     { value: 5, label: "Great" },
 ];
 
+const BLEEDING_LEVELS = [
+    { value: "none", label: "None" },
+    { value: "spotting", label: "Spotting" },
+    { value: "light", label: "Light" },
+    { value: "medium", label: "Medium" },
+    { value: "heavy", label: "Heavy" },
+];
+
+function getLocalDateString() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return `${now.getFullYear()}-${month}-${day}`;
+}
+
 export default function MoodCheckIn({ onClose }) {
     const [mood, setMood] = useState(null);
     const [energy, setEnergy] = useState(null);
@@ -17,6 +32,8 @@ export default function MoodCheckIn({ onClose }) {
     const [saved, setSaved] = useState(false);
     const [error, setError] = useState("");
     const [isSaving, setIsSaving] = useState(false);
+    const [bleeding, setBleeding] = useState(null);
+    const [cycleNote, setCycleNote] = useState("");
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -33,6 +50,29 @@ export default function MoodCheckIn({ onClose }) {
             if (sessionError || !data.session) {
                 setError("Please sign in again before saving.");
                 return;
+            }
+
+            if (bleeding) {
+                const cycleResponse = await fetch(
+                    `${import.meta.env.VITE_API_URL}/bleeding-logs`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            Authorization: `Bearer ${data.session.access_token}`,
+                        },
+                        body: JSON.stringify({
+                            bleeding_level: bleeding,
+                            cycle_note: cycleNote.trim() || null,
+                            logged_date: getLocalDateString(),
+                        }),
+                    }
+                );
+
+                if (!cycleResponse.ok) {
+                    setError("We couldn't save your cycle note. Please try again.");
+                    return;
+                }
             }
 
             const response = await fetch(
@@ -57,6 +97,8 @@ export default function MoodCheckIn({ onClose }) {
             }
 
             setSaved(true);
+            setBleeding(null);
+            setCycleNote("");
             setMood(null);
             setEnergy(null);
             setNote("");
@@ -101,6 +143,31 @@ export default function MoodCheckIn({ onClose }) {
                         </button>
                     ))}
                 </div>
+                <h2 className="bleeding-heading">Bleeding today</h2>
+                <p className="bleeding-text">Would you like to note your bleeding today?</p>
+                <div className="bleeding-options">
+                    {BLEEDING_LEVELS.map((level) => (
+                        <button
+                            key={level.value}
+                            type="button"
+                            className={`bleeding-button ${bleeding === level.value ? "bleeding-button-selected" : ""
+                                }`}
+                            onClick={() =>
+                                setBleeding(bleeding === level.value ? null : level.value)
+                            }
+                        >
+                            {level.label}
+                        </button>
+                    ))}
+                </div>
+
+                {bleeding && bleeding !== "none" && (
+                    <textarea
+                        placeholder="Anything you'd like to remember about your cycle today? (optional)"
+                        value={cycleNote}
+                        onChange={(e) => setCycleNote(e.target.value)}
+                    />
+                )}
                 <textarea
                     placeholder="Anything you'd like to add? (optional)"
                     value={note}

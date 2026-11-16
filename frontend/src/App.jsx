@@ -9,6 +9,7 @@ import {
 import { supabase } from "./supabaseClient";
 import SignInPage from "./SignInPage";
 import MoodCheckIn from "./MoodCheckIn";
+import CyclePage from "./CyclePage";
 import AppLayout from "./AppLayout";
 import DashboardPage from "./DashboardPage";
 import { LogIn, LogOut } from "lucide-react";
@@ -145,7 +146,8 @@ function App() {
         }
       >
         <Route path="/dashboard" element={<DashboardPage />} />
-
+        <Route path="/cycle" element={<CyclePage />} />
+        
         <Route
           path="/check-in"
           element={
