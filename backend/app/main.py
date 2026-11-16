@@ -10,7 +10,8 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text
 
 from .database import engine
-
+from datetime import date
+from typing import Literal
 
 load_dotenv()
 
@@ -20,14 +21,23 @@ SUPABASE_PUBLISHABLE_KEY = os.environ["SUPABASE_PUBLISHABLE_KEY"]
 bearer = HTTPBearer(auto_error=False)
 
 
+# # =========== Models ===========
+
 class CheckInCreate(BaseModel):
     mood: int = Field(ge=1, le=5)
     energy: int | None = Field(default=None, ge=1, le=5)
     note: str | None = None
 
-
 class WaterLogCreate(BaseModel):
     amount_glasses: int = Field(default=1, ge=1, le=1)
+
+class CycleLogCreate(BaseModel):
+    bleeding_level: Literal["none", "spotting", "light", "medium", "heavy"]
+    cycle_note: str | None = None
+    logged_date: date | None = None
+
+
+# # =========== Utility Functions ===========
 
 def unauthorized():
     return HTTPException(
@@ -131,6 +141,56 @@ def get_today_water_total(
 
         return dict(result.mappings().one())
 
+@app.get("/bleeding-logs")
+def list_bleeding_logs(
+    month: str | None = None,
+    user_id: UUID = Depends(get_current_user_id),
+):
+    if month is None:
+        month = date.today().strftime("%Y-%m")
+
+    try:
+        month_start = date.fromisoformat(f"{month}-01")
+    except ValueError:
+        raise HTTPException(
+            status_code=400,
+            detail="Please use a month in this format: YYYY-MM.",
+        )
+
+    if month_start.month == 12:
+        next_month_start = date(month_start.year + 1, 1, 1)
+    else:
+        next_month_start = date(month_start.year, month_start.month + 1, 1)
+
+    with engine.connect() as conn:
+        result = conn.execute(
+            text("""
+                SELECT id, logged_date, bleeding_level, cycle_note
+                FROM public.cycle_logs
+                WHERE user_id = :user_id
+                    AND logged_date >= :month_start
+                    AND logged_date < :next_month_start
+                ORDER BY logged_date ASC
+            """),
+            {
+                "user_id": user_id,
+                "month_start": month_start,
+                "next_month_start": next_month_start,
+            },
+        )
+
+        entries = [dict(row) for row in result.mappings().all()]
+
+    counts = {"none": 0, "spotting": 0, "light": 0, "medium": 0, "heavy": 0}
+    for entry in entries:
+        counts[entry["bleeding_level"]] += 1
+
+    return {
+        "month": month,
+        "entries": entries,
+        "bleedingDays": len(entries) - counts["none"],
+        "counts": counts,
+    }
     
 # # =========== POST ENDPOINTS ===========
 
@@ -178,6 +238,37 @@ def create_water_log(
 
         return dict(result.mappings().one())
 
+@app.post("/bleeding-logs")
+def save_bleeding_log(
+    log: CycleLogCreate,
+    user_id: UUID = Depends(get_current_user_id),
+):
+    logged_date = log.logged_date or date.today()
+
+    with engine.begin() as conn:
+        result = conn.execute(
+            text("""
+                INSERT INTO public.cycle_logs
+                    (user_id, logged_date, bleeding_level, cycle_note)
+                VALUES
+                    (:user_id, :logged_date, :bleeding_level, :cycle_note)
+                ON CONFLICT (user_id, logged_date)
+                DO UPDATE SET
+                    bleeding_level = EXCLUDED.bleeding_level,
+                    cycle_note = COALESCE(EXCLUDED.cycle_note, cycle_logs.cycle_note),
+                    updated_at = now()
+                RETURNING
+                    id, logged_date, bleeding_level, cycle_note, created_at, updated_at
+            """),
+            {
+                "user_id": user_id,
+                "logged_date": logged_date,
+                "bleeding_level": log.bleeding_level,
+                "cycle_note": log.cycle_note,
+            },
+        )
+
+        return dict(result.mappings().one())
 
 # # =========== DELETE ENDPOINTS ===========
 @app.delete("/water-logs/latest")
