@@ -125,4 +125,7 @@
     .breathing-options {
         grid-template-columns: 1fr;
     }
+    .daily-quote-decoration {
+        scale: 1.8;
+    }
 }
