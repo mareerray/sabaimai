@@ -186,7 +186,6 @@ export default function WaterIntake() {
                     ? "Saving…"
                     : "Tap + to add a glass, or − to remove one."}
             </p>
- 
             {error && <p role="alert">{error}</p>}
         </section>
     );
