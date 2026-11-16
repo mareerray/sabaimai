@@ -46,7 +46,6 @@ def unauthorized():
         headers={"WWW-Authenticate": "Bearer"},
     )
 
-
 def get_current_user_id(
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer),
 ) -> UUID:
@@ -85,7 +84,6 @@ def get_current_user_id(
             detail="Could not verify your account.",
         )
 
-
 app = FastAPI(title="SabaiMai API")
 
 app.add_middleware(
@@ -95,7 +93,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 
 @app.get("/api/health")
 def health_check():
@@ -191,6 +188,37 @@ def list_bleeding_logs(
         "bleedingDays": len(entries) - counts["none"],
         "counts": counts,
     }
+
+@app.get("/daily-quote")
+def get_daily_quote(
+    user_id: UUID = Depends(get_current_user_id),
+):
+    with engine.connect() as conn:
+        result = conn.execute(
+            text("""
+                SELECT quote_text, quote_author
+                FROM public.quotes
+                WHERE is_active = true
+                ORDER BY
+                    md5(
+                        CAST(:user_id AS text)
+                        || '-' || CAST(CURRENT_DATE AS text)
+                        || '-' || CAST(id AS text)
+                    )
+                LIMIT 1
+            """),
+            {"user_id": user_id},
+        )
+
+        quote = result.mappings().first()
+
+    if quote is None:
+        raise HTTPException(
+            status_code=404,
+            detail="No quotes are available right now.",
+        )
+
+    return dict(quote)
     
 # # =========== POST ENDPOINTS ===========
 

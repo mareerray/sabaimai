@@ -1,7 +1,9 @@
 .cycle-page {
-    max-width: 560px;
+    max-width: 760px;
     margin: 0 auto;
     padding: 24px 16px 48px;
+    background: var(--color-surface-blur);
+    border-radius: 24px;
 }
 
 .cycle-title {
@@ -40,10 +42,8 @@
 
 .cycle-calendar {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 6px;
-    background: var(--color-surface-blur);
-    padding: 18px;
     border-radius: 18px;
 }
 
@@ -55,7 +55,9 @@
 
 .cycle-day {
     aspect-ratio: 1;
-    min-height: 44px;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
     border: none;
     border-radius: 14px;
     background: #f6f1ec;
@@ -122,4 +124,26 @@
     border-left: 3px solid #e8d5c8;
     color: #6b5d54;
     font-style: italic;
+}
+
+@media (max-width: 800px) {
+    .cycle-page {
+        padding: 20px 12px 40px;
+        border-radius: 20px;
+    }
+
+    .cycle-calendar {
+        gap: 4px;
+        padding: 8px;
+    }
+
+    .cycle-day {
+        border-radius: 10px;
+        font-size: 0.9rem;
+    }
+
+    .cycle-drop-icon {
+        width: 6px;
+        height: 8px;
+    }
 }

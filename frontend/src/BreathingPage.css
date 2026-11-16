@@ -1,0 +1,111 @@
+.breathing-page {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px 16px 18px;
+    text-align: center;
+}
+
+.breathing-back {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #6b5d54;
+    text-decoration: none;
+}
+
+.breathing-description {
+    color: #6b5d54;
+}
+
+.breathing-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 280px;
+    margin: 16px 0;
+}
+
+.breathing-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fbe3d4, #f2b8a0);
+    box-shadow: 0 0 0 14px rgba(242, 184, 160, 0.25);
+    transition-property: transform;
+    transition-timing-function: ease-in-out;
+}
+
+.breathing-count {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #5c4a40;
+}
+
+.breathing-phase {
+    min-height: 1.6em;
+    font-size: 1.4rem;
+    color: #4a3c34;
+    margin: 0 0 8px;
+}
+
+.breathing-rounds {
+    color: #8a7a70;
+    margin: 0 0 8px;
+}
+
+.breathing-main-button {
+    min-height: 52px;
+    min-width: 160px;
+    margin-top: 12px;
+    border-radius: 999px;
+    border: none;
+    background: #f2b8a0;
+    color: #4a3c34;
+    font-size: 1.1rem;
+}
+
+.breathing-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+    color: #6b5d54;
+}
+
+.breathing-pace {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.breathing-pace p {
+    width: 100%;
+    margin: 0;
+    color: #6b5d54;
+}
+
+.breathing-pace-button {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid #e8d5c8;
+    background: #fdf7f2;
+    color: #5c4a40;
+}
+
+.breathing-pace-button-selected {
+    background: #f2b8a0;
+    border-color: #e28f7a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .breathing-circle {
+        transition: none !important;
+    }
+}
