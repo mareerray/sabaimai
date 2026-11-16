@@ -1,6 +1,12 @@
 import { Link, Navigate, NavLink, Outlet } from "react-router";
 import { LogOut } from "lucide-react";
 import "./AppLayout.css";
+import {
+    LayoutDashboard,
+    CalendarDays,
+    HeartHandshake,
+    ClipboardPenLine,
+} from "lucide-react";
 
 export default function AppLayout({
     session,
@@ -36,11 +42,26 @@ export default function AppLayout({
                 </p>
             )}
 
-            <nav className="member-nav" aria-label="App navigation">
-                <NavLink to="/dashboard">Dashboard</NavLink>
-                <NavLink to="/cycle">Cycle</NavLink>
-                <NavLink to="/support">Support</NavLink>
-                <NavLink to="/check-in">Check in</NavLink>
+            <nav className="member-nav" aria-label="Main navigation">
+                <NavLink to="/dashboard">
+                    <LayoutDashboard size={22} aria-hidden="true" />
+                    <span>Dashboard</span>
+                </NavLink>
+
+                <NavLink to="/cycle">
+                    <CalendarDays size={22} aria-hidden="true" />
+                    <span>Cycle</span>
+                </NavLink>
+
+                <NavLink to="/support">
+                    <HeartHandshake size={22} aria-hidden="true" />
+                    <span>Support</span>
+                </NavLink>
+
+                <NavLink to="/check-in">
+                    <ClipboardPenLine size={22} aria-hidden="true" />
+                    <span>Check in</span>
+                </NavLink>
             </nav>
 
             <main className="member-main">

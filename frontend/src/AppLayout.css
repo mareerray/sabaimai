@@ -48,7 +48,39 @@
     cursor: wait;
 }
 
+/* Desktop navigation */
 .member-nav {
+    display: flex;
+    gap: 8px;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px 16px;
+}
+
+.member-nav a {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.member-nav a.active {
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+/* Keep desktop navigation text-only */
+.member-nav a svg {
+    display: none;
+}
+/* .member-nav {
     display: flex;
     flex-wrap: nowrap;
     gap: 8px;
@@ -81,7 +113,7 @@
     background: var(--color-surface);
     box-shadow: inset 0 0 0 1px var(--color-border);
 }
-
+ */
 .member-app a:focus-visible,
 .member-app button:focus-visible {
     outline: 2px solid var(--color-text);
@@ -154,18 +186,64 @@
     }
 }
 
-@media (max-width: 600px) {
+/* Mobile and tablet navigation */
+@media (max-width: 1024px) {
     .member-nav {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 100;
+
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 4px;
-        padding: 0 12px 12px;
+
+        width: 100%;
+        max-width: none;
+        margin: 0;
+
+        padding:
+            8px
+            max(8px, env(safe-area-inset-right, 0px))
+            calc(8px + env(safe-area-inset-bottom, 0px))
+            max(8px, env(safe-area-inset-left, 0px));
+
+        background: var(--color-surface-blur);
+        color: var(--color-text);
+        border-top: 0.5px dashed var(--color-border);
+        box-shadow: 0 -4px 20px rgb(60 45 70 / 6%);
     }
 
     .member-nav a {
-        padding: 10px 8px;
-        font-size: 0.85rem;
+        flex-direction: column;
+        gap: 4px;
+        min-height: 40px;
+        padding: 6px 2px;
+        border-radius: 16px;
+
+        font-size: 0.75rem;
+        line-height: 0.8;
+        text-align: center;
     }
 
-    .member-header {
-        padding: 16px 12px;
+    .member-nav a svg {
+        display: block;
+        flex-shrink: 0;
+    }
+
+    .member-nav a.active {
+        color: var(--color-error);
+        background: none;
+        font-weight: 600;
+        box-shadow: none;
+    }
+
+    .member-nav a:focus-visible {
+        outline-offset: -3px;
+    }
+
+    /* Leave room so the bar doesn't cover the last card */
+    .member-main {
+        padding-bottom:
+            calc(112px + env(safe-area-inset-bottom, 0px));
     }
 }

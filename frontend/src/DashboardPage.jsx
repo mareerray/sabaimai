@@ -20,7 +20,7 @@ export default function DashboardPage() {
                 <MoodChart />
                 <EnergyChart />
                 <WaterIntake />
-                <section
+                {/* <section
                     className="dashboard-panel"
                     aria-labelledby="recent-checkins-heading"
                 >
@@ -39,7 +39,7 @@ export default function DashboardPage() {
                         We'll add this view after symptom and cycle logging
                         are available.
                     </p>
-                </section>
+                </section> */}
             </div>
         </section>
     );

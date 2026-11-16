@@ -113,3 +113,23 @@
     color: var(--color-text-muted, #746b79);
     line-height: 1.5;
 }
+
+@media (max-width:799px) {
+    .water-intake-heading {
+        font-size: 1.2rem;
+    }
+
+    .water-intake {
+        padding: 0.75rem;
+    }
+
+    .water-glass-image {
+        width: 50px;
+    }
+
+    .water-controls .water-adjust-button {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+    }
+}

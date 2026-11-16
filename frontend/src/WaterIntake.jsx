@@ -131,7 +131,7 @@ export default function WaterIntake() {
 
     return (
         <section className="water-intake">
-            <h2>Water intake today : {totalGlasses} {totalGlasses === 1 ? "glass" : "glasses"} </h2>            
+            <h2 className="water-intake-heading">Water intake today : {totalGlasses} {totalGlasses === 1 ? "glass" : "glasses"} </h2>            
             <p className="water-hint">
                 Each glass is 250 mL. Other drinks count towards hydration too.
             </p>

@@ -17,25 +17,34 @@
 }
 
 .energy-chart-range {
-    display: flex;
-    gap: 0.35rem;
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-background);
 }
 
-.energy-chart-range button {
-    border: 1px solid var(--color-border);
-    background: var(--color-surface);
-    color: var(--color-text);
+.energy-chart-range button,
+.energy-chart-retry {
+    min-height: 30px;
+    padding: 8px 16px;
+    border: 1px solid transparent;
     border-radius: 999px;
-    padding: 0.35rem 0.75rem;
-    font-size: 0.85rem;
-    font-weight: 600;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.875rem;
     cursor: pointer;
 }
 
 .energy-chart-range button[aria-pressed="true"] {
+    border-color: var(--color-text);
     background: var(--color-primary);
-    border-color: var(--color-primary);
-    color: white;
+}
+
+.mood-chart-retry {
+    background: var(--color-primary);
 }
 
 .energy-chart-canvas {

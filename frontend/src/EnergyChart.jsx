@@ -40,6 +40,7 @@ export default function EnergyChart() {
     const [days, setDays] = useState(7);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [retryKey, setRetryKey] = useState(0);
 
     useEffect(() => {
         let ignore = false;
@@ -91,7 +92,7 @@ export default function EnergyChart() {
         return () => {
             ignore = true;
         };
-    }, []);
+    }, [retryKey]);
 
     const end = new Date();
     const start = new Date(end);
@@ -119,7 +120,7 @@ export default function EnergyChart() {
             <div className="energy-chart-header">
                 <h2 id="energy-chart-heading">Energy over time</h2>
 
-                <div className="energy-chart-range">
+                <div className="energy-chart-range" role="group" aria-label="Date range">
                     {[7, 30].map((range) => (
                         <button
                             key={range}
@@ -136,7 +137,16 @@ export default function EnergyChart() {
             {loading ? (
                 <p role="status">Gathering your energy check-ins…</p>
             ) : error ? (
+                <div>
                 <p role="alert">{error}</p>
+                <button
+                        type="button"
+                        className="energy-chart-retry"
+                        onClick={() => setRetryKey((value) => value + 1)}
+                    >
+                        Try again
+                    </button>
+                </div>
             ) : entries.length === 0 ? (
                 <p>
                     No energy check-ins in this date range yet. Your energy will appear
@@ -144,7 +154,7 @@ export default function EnergyChart() {
                 </p>
             ) : (
                 <div className="energy-chart-canvas">
-                    <ResponsiveContainer width="100%" height={260}>
+                    <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                         <BarChart
                             data={entries}
                             margin={{ top: 16, right: 16, bottom: 8, left: 0 }}
@@ -171,13 +181,13 @@ export default function EnergyChart() {
                                 domain={[0, 5]}
                                 ticks={[1, 2, 3, 4, 5]}
                                 tickFormatter={(value) => ENERGY_LABELS[value]}
-                                width={96}
+                                width={78}
                                 tick={{
                                     fill: "var(--color-text)",
-                                    fontSize: 14,
-                                    fontWeight: 600,
+                                    fontSize: 12,
+                                    fontWeight: 400,
                                 }}
-                                tickMargin={12}
+                                tickMargin={8}
                                 axisLine={false}
                                 tickLine={false}
                             />

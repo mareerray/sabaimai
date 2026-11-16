@@ -217,7 +217,7 @@ export default function MoodChart() {
                     </p>
 
                     <div className="mood-chart-canvas">
-                        <ResponsiveContainer width="100%" height="100%">
+                        <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                             <LineChart
                                 data={chartData}
                                 margin={{ top: 16, right: 16, bottom: 8, left: 0 }}
@@ -245,13 +245,13 @@ export default function MoodChart() {
                                     domain={[1, 5]}
                                     ticks={[1, 2, 3, 4, 5]}
                                     tickFormatter={(value) => MOODS[value]}
-                                    width={96}
+                                    width={78}
                                     tick={{
                                         fill: "var(--color-text)",
-                                        fontSize: 14,
-                                        fontWeight: 600,
+                                        fontSize: 12,
+                                        fontWeight: 400,
                                     }}
-                                    tickMargin={12}
+                                    tickMargin={8}
                                     axisLine={false}
                                     tickLine={false}
                                 />
