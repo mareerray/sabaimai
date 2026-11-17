@@ -131,7 +131,7 @@ export default function EnergyChart() {
             aria-labelledby="energy-chart-heading"
         >
             <div className="energy-chart-header">
-                <h2 id="energy-chart-heading">Energy over time</h2>
+                <h2 id="energy-chart-heading">Energy trend</h2>
 
                 <div className="energy-chart-range" role="group" aria-label="Date range">
                     {[7, 30].map((range) => (
