@@ -41,6 +41,11 @@
   -webkit-font-smoothing: antialiased;
 }
 
+html {
+    scrollbar-gutter: stable;
+    overflow-x: clip;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -59,7 +64,7 @@ body {
 body::before {
   content: "";
   position: fixed;
-  inset: -20px;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
 
