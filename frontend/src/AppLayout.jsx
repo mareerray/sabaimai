@@ -32,7 +32,7 @@ export default function AppLayout({
                     disabled={signingOut}
                 >
                     <LogOut size={18} aria-hidden="true" />
-                    <span>{signingOut ? "Signing out…" : "Sign out"}</span>
+                    <span>{signingOut && "Signing out…"}</span>
                 </button>
             </header>
 

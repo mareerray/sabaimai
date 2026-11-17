@@ -88,7 +88,7 @@ function App() {
                   title="Sign out"
                 >
                   <LogOut size={18} aria-hidden="true" />
-                  <span>Sign out</span>
+                  {/* <span>Sign out</span> */}
                 </button>
               ) : (
                 <Link
