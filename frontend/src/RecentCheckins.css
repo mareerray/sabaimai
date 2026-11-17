@@ -1,7 +1,7 @@
 .today-date {
     margin: 0 0 0.75rem !important;
     font-weight: 600;
-    color: var(--color-accent);
+    color: var(--color-text);
 }
 
 .today-list {
@@ -113,6 +113,24 @@
     }
 
     .today-date{
-        font-size: 1.2rem;
+        font-size: 1rem;
+    }
+
+    .today-list {
+        gap: 0.15rem;
+        font-size: 0.9rem;
+    }
+
+    .today-notes {
+        font-size: 0.9rem;
+    }
+
+    .today-list li {
+        padding: 0 0.5rem;
+    }
+
+    .today-refresh {
+        padding: 12px 16px;
+        font-size: 0.9rem;
     }
 }

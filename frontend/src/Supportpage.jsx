@@ -67,7 +67,7 @@ export default function SupportPage() {
     }, []);
     return (
         <section className="support-page">
-            <h1>Support</h1>
+            <h1 className="support-title">Support</h1>
             <p className="support-intro">
                 A little space to pause, breathe, and be kind to yourself.
             </p>

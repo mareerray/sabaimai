@@ -13,7 +13,7 @@
 }
 
 .cycle-intro {
-    color: #6b5d54;
+    color: var(--color-text);
 }
 
 .cycle-month-nav {

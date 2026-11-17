@@ -6,8 +6,15 @@
     background: var(--color-surface-blur);
 }
 
+.support-title {
+    margin: 0 0 12px;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
 .support-intro {
-    color: #6b5d54;
+    color: var(--color-text);
 }
 
 .daily-quote {

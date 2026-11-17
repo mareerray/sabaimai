@@ -242,8 +242,7 @@ export default function RecentCheckins({ totalGlasses }) {
                         <div className="today-notes">
                             {checkIn?.note?.trim() && (
                                 <p className="today-note">
-                                    Note: 
-                                    <p>{checkIn.note}</p>
+                                    Note: {checkIn.note} 
                                 </p>
                             )}
 
