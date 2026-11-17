@@ -7,9 +7,9 @@
 }
 
 .support-title {
-    margin: 0 0 12px;
-    font-size: 1.8rem;
-    font-weight: 600;
+    margin: 0 0 8px;
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    line-height: 1.2;
     color: var(--color-text);
 }
 
@@ -18,7 +18,7 @@
 }
 
 .daily-quote {
-    background: #fdf7f2;
+    background: var(--color-background);
     border-radius: 20px;
     padding: 20px;
     margin: 20px 0 32px;
@@ -102,8 +102,7 @@
 
 .breathing-card {
     display: block;
-    background: #fff;
-    border: 1px solid #f0e3d8;
+    background: var(--color-background);
     border-radius: 18px;
     padding: 18px;
     color: inherit;
@@ -134,5 +133,12 @@
     }
     .daily-quote-decoration {
         scale: 1.8;
+    }
+}
+
+@media (max-width: 400px) {
+    .support-page {
+        padding: 20px 12px 40px;
+        border-radius: 20px;
     }
 }

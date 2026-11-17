@@ -115,11 +115,13 @@ function App() {
 
               <main className="welcome-card">
                 <div className="welcome-content">
-                  <h1>A gentle beginning.</h1>
+                  <h1>A gentle beginning of <br />
+                    your new becoming.</h1>
 
                   <p className="welcome-description">
                     A little space for you, through the changes of
-                    perimenopause. Pause, notice how you feel, and take
+                    perimenopause.<br />
+                    Pause, notice how you feel, and take
                     each day at your own pace.
                   </p>
 

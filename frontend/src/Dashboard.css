@@ -66,4 +66,8 @@
         max-height: none;
         aspect-ratio: 4 / 3;
     }
+
+    .dashboard-heading {
+        margin-bottom: 10px;
+    }
 }

@@ -99,7 +99,7 @@ function BreathingSession({ exercise }) {
                 ← Back to Support
             </Link>
 
-            <h1>{exercise.name}</h1>
+            <h1 className="breathing-heading">{exercise.name}</h1>
             <p className="breathing-description">{exercise.description}</p>
 
             <div className="breathing-stage">

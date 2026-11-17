@@ -19,7 +19,7 @@
 }
 
 .mood-heading {
-    margin: 0 0 24px !important;
+    margin: 10px 10px 24px !important;
     font-size: clamp(1.75rem, 5vw, 2.25rem);
     line-height: 1.2;
 }

@@ -11,10 +11,10 @@ export default function DashboardPage() {
     return (
         <section aria-labelledby="dashboard-heading">
             <div className="dashboard-heading">
-                <p className="dashboard-eyebrow">Your dashboard</p>
+                {/* <p className="dashboard-eyebrow">Dashboard</p> */}
 
                 <h1 id="dashboard-heading">
-                    Your wellbeing, gently understood.
+                    Your wellbeing at a glance
                 </h1>
 
                 <p>A little perspective on how you've been feeling.</p>

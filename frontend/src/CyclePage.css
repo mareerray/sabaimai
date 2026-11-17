@@ -10,6 +10,7 @@
     margin: 0 0 8px;
     font-size: clamp(1.75rem, 5vw, 2.25rem);
     line-height: 1.2;
+    color: var(--color-text);
 }
 
 .cycle-intro {
