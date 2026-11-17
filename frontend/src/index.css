@@ -19,6 +19,10 @@
 --color-border: #b2a3c4;
 --color-error: #8b3042;
 
+/* Deep plum accent */
+--color-accent: #604574;
+--color-on-accent: #faf7f2;
+
 /* Wallpaper controls */
 --wallpaper-blur: 0.8px;
 --wallpaper-opacity: 0.75;
@@ -92,4 +96,12 @@ textarea:focus-visible,
 select:focus-visible {
   outline: 3px solid var(--color-text);
   outline-offset: 4px;
+}
+
+@media (max-width:400px) {
+  body::before {
+    background-size:
+      calc(var(--wallpaper-size) * 0.45)
+      calc(var(--wallpaper-size) * 0.45);
+  }
 }

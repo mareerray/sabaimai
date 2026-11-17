@@ -126,7 +126,7 @@
     font-style: italic;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 400px) {
     .cycle-page {
         padding: 20px 12px 40px;
         border-radius: 20px;

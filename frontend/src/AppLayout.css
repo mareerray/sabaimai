@@ -208,9 +208,9 @@
             calc(8px + env(safe-area-inset-bottom, 0px))
             max(8px, env(safe-area-inset-left, 0px));
 
-        background: var(--color-surface-blur);
+        background: var(--color-surface);
         color: var(--color-text);
-        border-top: 0.5px dashed var(--color-border);
+        /* border-top: 0.5px dashed var(--color-border); */
         box-shadow: 0 -4px 20px rgb(60 45 70 / 6%);
         
     }
@@ -233,8 +233,8 @@
     }
 
     .member-nav a.active {
-        color: var(--color-error);
-        background: none;
+        color: var(--color-accent);
+        background: var(--color-secondary-soft);
         font-weight: 600;
         box-shadow: none;
     }

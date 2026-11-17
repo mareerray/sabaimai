@@ -45,7 +45,7 @@
 
     border: 1px solid var(--color-border);
     border-radius: 999px;
-    background: #fffaf6;
+    background: none;
     color: inherit;
 
     font: inherit;
@@ -53,8 +53,8 @@
 }
 
 .mood-checkin .mood-buttons button.selected {
-    border-color: var(--color-text);
-    background: #f7d9c4;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
 }
 
 /* Optional note */
@@ -68,7 +68,7 @@
 
     border: 1px solid var(--color-border);
     border-radius: 16px;
-    background: #fffaf6;
+    background: var(--color-background);
     color: inherit;
 
     font: inherit;
@@ -83,18 +83,14 @@
     margin: 0;
     padding: 12px 24px;
 
-    border: 1px solid var(--color-text);
+    border: 1px solid var(--color-primary);
     border-radius: 999px;
-    background: #f7d9c4;
+    background: var(--color-primary);
     color: inherit;
 
     font: inherit;
     font-weight: 600;
     cursor: pointer;
-}
-
-.mood-checkin button:hover:not(:disabled) {
-    background: var(--color-primary-soft);
 }
 
 .mood-checkin button:disabled {
@@ -150,11 +146,10 @@
 .energy-button-selected {
     background: var(--color-primary);
     border-color: var(--color-primary);
-    color: white;
 }
 
 /* Mobile layout */
-@media (max-width: 768px) {
+@media (max-width: 400px) {
     .mood-checkin .mood-buttons {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -194,12 +189,12 @@
     min-height: 44px;
     padding: 0 16px;
     border-radius: 999px;
-    border: 1px solid #e8d5c8;
-    background: #fdf7f2;
-    color: #5c4a40;
+    border: 1px solid var(--color-border);
+    background: none;
+    color: var(--color-text);
 }
 
 .bleeding-button-selected {
-    background: #f2b8a0;
-    border-color: #e28f7a;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
 }

@@ -143,7 +143,12 @@ export default function MoodCheckIn({ onClose }) {
                         </button>
                     ))}
                 </div>
-                <h2 className="bleeding-heading">Bleeding today</h2>
+                                <textarea
+                    placeholder="Anything you'd like to add? (optional)"
+                    value={note}
+                    onChange={(e) => setNote(e.target.value)}
+                />
+                <h2 className="bleeding-heading">Bleeding today?</h2>
                 <p className="bleeding-text">Would you like to note your bleeding today?</p>
                 <div className="bleeding-options">
                     {BLEEDING_LEVELS.map((level) => (
@@ -168,11 +173,7 @@ export default function MoodCheckIn({ onClose }) {
                         onChange={(e) => setCycleNote(e.target.value)}
                     />
                 )}
-                <textarea
-                    placeholder="Anything you'd like to add? (optional)"
-                    value={note}
-                    onChange={(e) => setNote(e.target.value)}
-                />
+
                 <button type="submit" disabled={mood === null || isSaving || saved}>
                     {isSaving ? "Saving…" : saved ? "Saved" : "Save check-in"}
                 </button>

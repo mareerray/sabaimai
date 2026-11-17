@@ -56,7 +56,7 @@
     }
 }
 
-@media (max-width: 799px) {
+@media (max-width: 400px) {
     .mood-chart-canvas,
     .energy-chart-canvas {
         width: 100%;
