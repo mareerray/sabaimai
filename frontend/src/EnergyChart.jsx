@@ -112,6 +112,19 @@ export default function EnergyChart() {
         )
         .sort((a, b) => a.timestamp - b.timestamp);
 
+    // Pick four dates spread across the selected period.
+    const dateTicks = Array.from({ length: 4 }, (_, index) => {
+        const date = new Date(start);
+
+        const dayOffset = Math.round(
+            (index * (days - 1)) / 3
+        );
+
+        date.setDate(date.getDate() + dayOffset);
+
+        return date.getTime();
+    });
+
     return (
         <section
             className="dashboard-panel dashboard-panel-wide energy-chart-panel"
@@ -138,8 +151,8 @@ export default function EnergyChart() {
                 <p role="status">Gathering your energy check-ins…</p>
             ) : error ? (
                 <div>
-                <p role="alert">{error}</p>
-                <button
+                    <p role="alert">{error}</p>
+                    <button
                         type="button"
                         className="energy-chart-retry"
                         onClick={() => setRetryKey((value) => value + 1)}
@@ -153,60 +166,71 @@ export default function EnergyChart() {
                     here whenever you're ready.
                 </p>
             ) : (
-                <div className="energy-chart-canvas">
-                    <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-                        <BarChart
-                            data={entries}
-                            margin={{ top: 16, right: 16, bottom: 8, left: 0 }}
-                        >
-                            <CartesianGrid
-                                vertical={false}
-                                stroke="var(--color-border)"
-                                strokeDasharray="3 5"
-                            />
+                <>
+                    <div className="energy-chart-canvas">
+                        <ResponsiveContainer width="100%" height="100%" minWidth={0}>
+                            <BarChart
+                                data={entries}
+                                margin={{ top: 16, right: 16, bottom: 8, left: 0 }}
+                            >
+                                <CartesianGrid
+                                    vertical={false}
+                                    stroke="var(--color-border)"
+                                    strokeDasharray="3 5"
+                                />
 
-                            <XAxis
-                                dataKey="timestamp"
-                                type="number"
-                                scale="time"
-                                domain={[start.getTime(), end.getTime()]}
-                                tickFormatter={formatDate}
-                                tickCount={4}
-                                minTickGap={24}
-                                stroke="var(--color-text)"
-                                tick={{ fontSize: 12 }}
-                            />
+                                <XAxis
+                                    dataKey="timestamp"
+                                    type="number"
+                                    scale="time"
+                                    domain={[start.getTime(), end.getTime()]}
+                                    ticks={dateTicks}
+                                    tickFormatter={formatDate}
+                                    interval={0}
+                                    padding={{ left: 16, right: 16 }}
+                                    stroke="var(--color-text)"
+                                    tick={{ fontSize: 12 }}
+                                    tickMargin={8}
+                                    axisLine={false}
+                                    tickLine={false}
+                                />
 
-                            <YAxis
-                                domain={[0, 5]}
-                                ticks={[1, 2, 3, 4, 5]}
-                                tickFormatter={(value) => ENERGY_LABELS[value]}
-                                width={78}
-                                tick={{
-                                    fill: "var(--color-text)",
-                                    fontSize: 12,
-                                    fontWeight: 400,
-                                }}
-                                tickMargin={8}
-                                axisLine={false}
-                                tickLine={false}
-                            />
+                                <YAxis
+                                    domain={[0, 5]}
+                                    ticks={[1, 2, 3, 4, 5]}
+                                    tickFormatter={(value) => ENERGY_LABELS[value]}
+                                    width={78}
+                                    tick={{
+                                        fill: "var(--color-text)",
+                                        fontSize: 12,
+                                        fontWeight: 400,
+                                    }}
+                                    tickMargin={8}
+                                    axisLine={false}
+                                    tickLine={false}
+                                />
 
-                            <Tooltip
-                                formatter={(value) => [ENERGY_LABELS[value], "Energy"]}
-                                labelFormatter={(timestamp) => formatDateTime(timestamp)}
-                            />
+                                <Tooltip
+                                    formatter={(value) => [ENERGY_LABELS[value], "Energy"]}
+                                    labelFormatter={(timestamp) => formatDateTime(timestamp)}
+                                />
 
-                            <Bar
-                                dataKey="energy"
-                                name="Energy"
-                                fill="var(--color-primary)"
-                                radius={[6, 6, 0, 0]}
-                                barSize={24}
-                            />
-                        </BarChart>
-                    </ResponsiveContainer>
-                </div>
+                                <Bar
+                                    dataKey="energy"
+                                    name="Energy"
+                                    fill="var(--color-accent)"
+                                    radius={[6, 6, 0, 0]}
+                                    barSize={24}
+                                />
+                            </BarChart>
+                        </ResponsiveContainer>
+
+                    </div>
+                    <p className="energy-chart-note">
+                        Each bar is an energy check-in. Spaces simply mean no
+                        check-in was recorded.
+                    </p>
+                </>
             )}
         </section>
     );

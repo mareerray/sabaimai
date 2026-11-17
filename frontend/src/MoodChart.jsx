@@ -267,12 +267,12 @@ export default function MoodChart() {
                                     connectNulls={false}
                                     isAnimationActive={false}
                                     dot={{
-                                        r: 5,
+                                        r: 3,
                                         fill: "var(--color-primary)",
                                         stroke: "var(--color-text)",
                                         strokeWidth: 1.5,
                                     }}
-                                    activeDot={{ r: 7 }}
+                                    activeDot={{ r: 5 }}
                                 />
                             </LineChart>
                         </ResponsiveContainer>

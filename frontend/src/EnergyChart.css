@@ -51,3 +51,9 @@
     width: 100%;
     min-height: 260px;
 }
+
+.energy-chart-note {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-text);
+}
