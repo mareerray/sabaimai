@@ -1,9 +1,13 @@
+import { useState } from "react";
 import MoodChart from "./MoodChart";
 import EnergyChart from "./EnergyChart";
 import WaterIntake from "./WaterIntake";
+import RecentCheckins from "./RecentCheckins";
 import "./Dashboard.css";
 
 export default function DashboardPage() {
+    const [totalGlasses, setTotalGlasses] = useState(0);
+
     return (
         <section aria-labelledby="dashboard-heading">
             <div className="dashboard-heading">
@@ -17,18 +21,18 @@ export default function DashboardPage() {
             </div>
 
             <div className="dashboard-grid">
+  
+                <RecentCheckins totalGlasses={totalGlasses} />
+
+                <WaterIntake 
+                    totalGlasses={totalGlasses}
+                    setTotalGlasses={setTotalGlasses}
+                />
+
                 <MoodChart />
                 <EnergyChart />
-                <WaterIntake />
-                {/* <section
-                    className="dashboard-panel"
-                    aria-labelledby="recent-checkins-heading"
-                >
-                    <h2 id="recent-checkins-heading">Recent check-ins</h2>
-                    <p>
-                        Your saved moods and notes will be connected here next.
-                    </p>
-                </section>
+
+                {/*
 
                 <section
                     className="dashboard-panel"

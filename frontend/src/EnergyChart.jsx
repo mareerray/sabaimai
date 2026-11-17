@@ -114,7 +114,7 @@ export default function EnergyChart() {
 
     return (
         <section
-            className="dashboard-panel energy-chart-panel"
+            className="dashboard-panel dashboard-panel-wide energy-chart-panel"
             aria-labelledby="energy-chart-heading"
         >
             <div className="energy-chart-header">

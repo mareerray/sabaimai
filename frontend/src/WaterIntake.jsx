@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import { supabase } from "./supabaseClient";
 import "./WaterIntake.css";
 
-export default function WaterIntake() {
-    const [totalGlasses, setTotalGlasses] = useState(0);
+export default function WaterIntake({
+    totalGlasses,
+    setTotalGlasses,
+}) {
     const [isSaving, setIsSaving] = useState(false);
     const [error, setError] = useState("");
 
@@ -49,7 +51,7 @@ export default function WaterIntake() {
         return () => {
             ignore = true;
         };
-    }, []);
+    }, [setTotalGlasses]);
 
     async function addGlass() {
         setError("");
@@ -136,7 +138,7 @@ export default function WaterIntake() {
                 Each glass is 250 mL. Other drinks count towards hydration too.
             </p>
             <div className="water-glasses" aria-label={`${totalGlasses} glasses of water today`}>
-                {Array.from({ length: 8 }).map((_, index) => (
+                {Array.from({ length: 10 }).map((_, index) => (
                     <img
                         key={index}
                         src="/water-glass.png"

@@ -7,6 +7,12 @@
     padding: 1rem;
 }
 
+.water-intake-heading {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 12px 0 0;
+}
+
 .water-total {
     font-size: 1.5rem;
     font-weight: 700;
@@ -52,7 +58,7 @@
 
 .water-hint {
     font-size: 0.875rem;
-    color: var(--color-text-muted);
+    color: var(--color-text);
     margin: 0;
 }
 
@@ -124,7 +130,7 @@
     }
 
     .water-glass-image {
-        width: 50px;
+        width: 48px;
     }
 
     .water-controls .water-adjust-button {

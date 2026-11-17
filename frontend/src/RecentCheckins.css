@@ -1,0 +1,118 @@
+.today-date {
+    margin: 0 0 0.75rem !important;
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+.today-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+}
+
+.today-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.25rem;
+}
+
+.sticker {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--color-secondary-soft);
+    font-size: 1.25rem;
+}
+
+.today-note {
+    margin: 1rem 0 0;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    background: var(--color-secondary-soft);
+    color: var(--color-accent);
+}
+
+.today-water-image {
+    width: 1.4rem;
+    height: 1.4rem;
+    object-fit: contain;
+    display: block;
+}
+
+.today-cycle-drops {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    flex-shrink: 0;
+}
+
+.today-cycle-drops .cycle-drop-icon {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    color: var(--color-error);
+}
+
+.today-refresh {
+    margin-top: 1rem;
+    max-width: 100%;
+    margin-top: 28px;
+    padding: 14px 20px;
+
+    border: 2px solid var(--color-text);
+    background-color: var(--color-primary);
+    color: var(--color-text);
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: normal;
+    cursor: pointer;
+    border-radius: 24px;
+}
+
+.today-content {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.today-summary,
+.today-notes {
+    min-width: 0;
+}
+
+.today-notes {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.today-notes .today-note {
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.today-note-empty {
+    margin: 0;
+    color: var(--color-text);
+}
+
+@media (max-width: 400px) {
+    .today-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .today-date{
+        font-size: 1.2rem;
+    }
+}
