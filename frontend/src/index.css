@@ -4,6 +4,7 @@
 --color-surface: #cec4df;
 --color-surface-blur: #cec4dfbf;
 --color-text: #51445f;
+--color-pale-theme: #ffeeee;
 
 /* Honey action button */
 --color-primary: #e9bd62;
@@ -21,7 +22,6 @@
 
 /* Deep plum accent */
 --color-accent: #604574;
---color-on-accent: #faf7f2;
 
 /* Wallpaper controls */
 --wallpaper-blur: 0.8px;
