@@ -22,13 +22,49 @@ const EXERCISES = [
     },
 ];
 
+const QUOTE_CACHE_KEY = "sabaimai:daily-quote:v1";
+
+const quoteDayFormatter = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Helsinki",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+});
+
+function getQuoteDay() {
+    return quoteDayFormatter.format(new Date());
+}
+
+function readTodaysQuote() {
+    try {
+        const cached = JSON.parse(localStorage.getItem(QUOTE_CACHE_KEY) ?? "null");
+
+        return cached?.day === getQuoteDay() &&
+            typeof cached.quote?.quote_text === "string"
+            ? cached.quote
+            : null;
+    } catch {
+        return null;
+    }
+}
+
 export default function SupportPage() {
-    const [quote, setQuote] = useState(null);
-    const [isLoading, setIsLoading] = useState(true);
+    const [quote, setQuote] = useState(readTodaysQuote);
+    const [isLoading, setIsLoading] = useState(!quote);
     const [error, setError] = useState("");
 
     useEffect(() => {
         async function loadDailyQuote() {
+            const cachedQuote = readTodaysQuote();
+
+            if (cachedQuote) {
+                setQuote(cachedQuote);
+                setIsLoading(false);
+                return;
+            }
+
+            const requestedDay = getQuoteDay();
+
             setIsLoading(true);
             setError("");
 
@@ -36,7 +72,7 @@ export default function SupportPage() {
                 const { data, error: sessionError } =
                     await supabase.auth.getSession();
 
-                if (sessionError || !data.session) {
+                if (sessionError || !data?.session) {
                     setError("Please sign in again to see today’s quote.");
                     return;
                 }
@@ -55,9 +91,19 @@ export default function SupportPage() {
                     return;
                 }
 
-                setQuote(await response.json());
+                const freshQuote = await response.json();
+                setQuote(freshQuote);
+
+                try {
+                    localStorage.setItem(
+                        QUOTE_CACHE_KEY,
+                        JSON.stringify({ day: requestedDay, quote: freshQuote })
+                    );
+                } catch {
+                    // The quote still displays if browser storage is unavailable.
+                }
             } catch {
-                setError("Couldn’t connect. Please try again in a moment.");
+                setError("Couldn’t load today’s quote. Please try again in a moment.");
             } finally {
                 setIsLoading(false);
             }
