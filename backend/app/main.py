@@ -23,19 +23,30 @@ bearer = HTTPBearer(auto_error=False)
 
 # # =========== Models ===========
 
-class CheckInCreate(BaseModel):
-    mood: int = Field(ge=1, le=5)
-    energy: int | None = Field(default=None, ge=1, le=5)
-    note: str | None = None
-
 class WaterLogCreate(BaseModel):
     amount_glasses: int = Field(default=1, ge=1, le=1)
+
 
 class CycleLogCreate(BaseModel):
     bleeding_level: Literal["none", "spotting", "light", "medium", "heavy"]
     cycle_note: str | None = None
     logged_date: date | None = None
 
+
+class SymptomEntryCreate(BaseModel):
+    symptom_id: UUID
+    severity: int = Field(ge=0, le=3)
+
+
+class TrackedSymptomsUpdate(BaseModel):
+    symptom_ids: list[UUID] = Field(default_factory=list, max_length=50)
+
+
+class CheckInCreate(BaseModel):
+    mood: int = Field(ge=1, le=5)
+    energy: int | None = Field(default=None, ge=1, le=5)
+    note: str | None = None
+    symptoms: list[SymptomEntryCreate] = Field(default_factory=list, max_length=50)
 
 # # =========== Utility Functions ===========
 
@@ -220,15 +231,80 @@ def get_daily_quote(
         )
 
     return dict(quote)
+
+@app.get("/symptoms")
+def list_symptoms(
+    user_id: UUID = Depends(get_current_user_id),
+):
+    with engine.connect() as conn:
+        result = conn.execute(
+            text("""
+                SELECT
+                    s.id,
+                    s.slug,
+                    s.label,
+                    s.category,
+                    (us.symptom_id IS NOT NULL) AS tracked
+                FROM public.symptoms s
+                LEFT JOIN public.user_symptoms us
+                    ON us.symptom_id = s.id
+                    AND us.user_id = :user_id
+                WHERE s.is_active = true
+                ORDER BY s.category, s.sort_order
+            """),
+            {"user_id": user_id},
+        )
+
+        return [dict(row) for row in result.mappings().all()]
+    
     
 # # =========== POST ENDPOINTS ===========
+
+# @app.post("/check_ins")
+# def create_check_in(
+#     log: CheckInCreate,
+#     user_id: UUID = Depends(get_current_user_id),
+# ):
+#     with engine.begin() as conn:
+#         result = conn.execute(
+#             text("""
+#                 INSERT INTO public.check_ins (user_id, mood, energy, note)
+#                 VALUES (:user_id, :mood, :energy, :note)
+#                 RETURNING id, mood, energy, note, created_at
+#             """),
+#             {
+#                 "user_id": user_id,
+#                 "mood": log.mood,
+#                 "energy": log.energy,
+#                 "note": log.note,
+#             },
+#         )
+
+#         return dict(result.mappings().one())
 
 @app.post("/check_ins")
 def create_check_in(
     log: CheckInCreate,
     user_id: UUID = Depends(get_current_user_id),
 ):
+    symptoms = {item.symptom_id: item.severity for item in log.symptoms}
+
     with engine.begin() as conn:
+        if symptoms:
+            valid = conn.execute(
+                text("""
+                    SELECT id FROM public.symptoms
+                    WHERE is_active = true AND id = ANY(:ids)
+                """),
+                {"ids": list(symptoms.keys())},
+            ).all()
+
+            if len(valid) != len(symptoms):
+                raise HTTPException(
+                    status_code=400,
+                    detail="One or more symptoms could not be found.",
+                )
+
         result = conn.execute(
             text("""
                 INSERT INTO public.check_ins (user_id, mood, energy, note)
@@ -242,9 +318,27 @@ def create_check_in(
                 "note": log.note,
             },
         )
+        check_in = dict(result.mappings().one())
 
-        return dict(result.mappings().one())
+        for symptom_id, severity in symptoms.items():
+            conn.execute(
+                text("""
+                    INSERT INTO public.symptom_entries
+                        (check_in_id, user_id, symptom_id, severity)
+                    VALUES
+                        (:check_in_id, :user_id, :symptom_id, :severity)
+                """),
+                {
+                    "check_in_id": check_in["id"],
+                    "user_id": user_id,
+                    "symptom_id": symptom_id,
+                    "severity": severity,
+                },
+            )
 
+        return check_in
+
+    
 @app.post("/water-logs")
 def create_water_log(
     water: WaterLogCreate,
@@ -298,6 +392,50 @@ def save_bleeding_log(
         )
 
         return dict(result.mappings().one())
+
+
+# # =========== PUT ENDPOINTS ===========
+
+
+@app.put("/symptoms/tracked")
+def save_tracked_symptoms(
+    body: TrackedSymptomsUpdate,
+    user_id: UUID = Depends(get_current_user_id),
+):
+    symptom_ids = list(set(body.symptom_ids))
+
+    with engine.begin() as conn:
+        if symptom_ids:
+            valid = conn.execute(
+                text("""
+                    SELECT id FROM public.symptoms
+                    WHERE is_active = true AND id = ANY(:ids)
+                """),
+                {"ids": symptom_ids},
+            ).all()
+
+            if len(valid) != len(symptom_ids):
+                raise HTTPException(
+                    status_code=400,
+                    detail="One or more symptoms could not be found.",
+                )
+
+        conn.execute(
+            text("DELETE FROM public.user_symptoms WHERE user_id = :user_id"),
+            {"user_id": user_id},
+        )
+
+        for symptom_id in symptom_ids:
+            conn.execute(
+                text("""
+                    INSERT INTO public.user_symptoms (user_id, symptom_id)
+                    VALUES (:user_id, :symptom_id)
+                """),
+                {"user_id": user_id, "symptom_id": symptom_id},
+            )
+
+    return {"saved": len(symptom_ids)}
+
 
 # # =========== DELETE ENDPOINTS ===========
 @app.delete("/water-logs/latest")
