@@ -4,6 +4,7 @@
     padding: 24px 16px 48px;
     border-radius: 24px;
     background: var(--color-surface-blur);
+    overflow-x: clip;
 }
 
 .support-title {
@@ -143,5 +144,8 @@
     .support-page {
         padding: 20px 12px 40px;
         border-radius: 20px;
+    }
+    .breathing-options {
+        grid-template-columns: 1fr;
     }
 }
