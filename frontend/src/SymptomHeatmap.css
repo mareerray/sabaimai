@@ -63,7 +63,7 @@
     inset-inline-start: 0;
     z-index: 1;
     min-width: 7rem;
-    padding: 0.4rem;
+    padding: 0.1rem;
     background: var(--color-surface);
     text-align: start;
     white-space: normal;
@@ -80,7 +80,8 @@
     border: 1px solid var(--color-border);
     border-radius: 8px;
     background: transparent;
-    color: var(--color-text);
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
 }
 
 .heatmap-cell[data-severity="0"] {
@@ -106,7 +107,7 @@
 }
 
 .heatmap-scroll td {
-    padding: 0;
+    padding: 0 !important;
 }
 
 .heatmap-scroll .heatmap-cell {
@@ -148,5 +149,9 @@
     .heatmap-range button {
         padding: 6px 12px;
         font-size: 0.7rem;
+    }
+    .heatmap-scroll .heatmap-cell {
+        min-width: 38px;
+        min-height: 38px;
     }
 }
