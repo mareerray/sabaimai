@@ -134,6 +134,9 @@
     .daily-quote-decoration {
         scale: 1.8;
     }
+    .daily-quote blockquote {
+        font-size: 1.1rem;
+    }
 }
 
 @media (max-width: 400px) {
