@@ -148,4 +148,14 @@
     .breathing-options {
         grid-template-columns: 1fr;
     }
+    .daily-quote {
+        grid-template-columns: 1.8fr 1.2fr;
+        padding: 16px 12px 16px 16px;
+    }
+    .daily-quote blockquote {
+        font-size: 1rem;
+    }
+    .daily-quote-decoration {
+        scale: 2;
+    }
 }
