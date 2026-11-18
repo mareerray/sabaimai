@@ -3,6 +3,7 @@ import MoodChart from "./MoodChart";
 import EnergyChart from "./EnergyChart";
 import WaterIntake from "./WaterIntake";
 import RecentCheckins from "./RecentCheckins";
+import SymptomHeatmap from "./SymptomHeatmap";
 import "./Dashboard.css";
 
 export default function DashboardPage() {
@@ -21,7 +22,7 @@ export default function DashboardPage() {
             </div>
 
             <div className="dashboard-grid">
-  
+
                 <RecentCheckins totalGlasses={totalGlasses} />
 
                 <WaterIntake 
@@ -31,19 +32,8 @@ export default function DashboardPage() {
 
                 <MoodChart />
                 <EnergyChart />
+                <SymptomHeatmap />
 
-                {/*
-
-                <section
-                    className="dashboard-panel"
-                    aria-labelledby="symptoms-heading"
-                >
-                    <h2 id="symptoms-heading">Symptoms and cycle</h2>
-                    <p>
-                        We'll add this view after symptom and cycle logging
-                        are available.
-                    </p>
-                </section> */}
             </div>
         </section>
     );

@@ -1,0 +1,152 @@
+.symptom-heatmap {
+    min-width: 0;
+}
+
+.heatmap-range {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-background);
+}
+
+.heatmap-range button {
+    min-height: 30px;
+    padding: 8px 16px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.heatmap-range button[aria-pressed="true"] {
+    background: var(--color-primary);
+    border-color: var(--color-text);
+}
+
+.heatmap-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 4px;
+    text-align: center;
+}
+
+.heatmap-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 0.25rem;
+    scrollbar-color: #827296 var(--color-lilac-pale);
+}
+
+.heatmap-scroll table {
+    border-collapse: separate;
+    border-spacing: 4px;
+    text-align: center;
+}
+
+.heatmap-scroll caption {
+    text-align: start;
+    margin-block-end: 0.5rem;
+}
+
+.heatmap-scroll thead th {
+    white-space: nowrap;
+    font-size: 0.8rem;
+}
+
+.heatmap-scroll th:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    min-width: 7rem;
+    padding: 0.4rem;
+    background: var(--color-surface);
+    text-align: start;
+    white-space: normal;
+    font-size: 0.875rem;
+    line-height: 1.25;
+}
+
+.heatmap-cell {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-text);
+}
+
+.heatmap-cell[data-severity="0"] {
+    background: var(--color-lilac-pale);
+}
+
+.heatmap-cell[data-severity="1"] {
+    background: var(--color-lilac);
+}
+
+.heatmap-cell[data-severity="2"] {
+    background: var(--color-border);
+}
+
+.heatmap-cell[data-severity="3"] {
+    background: var(--color-accent);
+    color: var(--color-background);
+}
+
+/* Make adjacent days touch, with a little space between symptom rows. */
+.heatmap-scroll table {
+    border-spacing: 0 6px;
+}
+
+.heatmap-scroll td {
+    padding: 0;
+}
+
+.heatmap-scroll .heatmap-cell {
+    width: 100%;
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 0;
+}
+
+/* Round only the ends of each symptom ribbon. */
+.heatmap-scroll tbody td:nth-child(2) .heatmap-cell {
+    border-start-start-radius: 8px;
+    border-end-start-radius: 8px;
+}
+
+.heatmap-scroll tbody td:last-child .heatmap-cell {
+    border-start-end-radius: 8px;
+    border-end-end-radius: 8px;
+}
+
+/* Missing days still read as gaps, not as zero severity. */
+.heatmap-scroll .heatmap-cell:not([data-severity]) {
+    background: transparent;
+}
+
+/* Keep keyboard focus visible without drawing a permanent grid. */
+.heatmap-scroll button.heatmap-cell:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+}
+
+.heatmap-legend {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+}
+
+@media (max-width: 400px) {
+    .heatmap-range button {
+        padding: 6px 12px;
+        font-size: 0.7rem;
+    }
+}

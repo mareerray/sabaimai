@@ -3,14 +3,15 @@ from uuid import UUID
 
 import httpx
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
 from sqlalchemy import text
 
 from .database import engine
-from datetime import date
+from datetime import date, datetime, time, timedelta
+from zoneinfo import ZoneInfo
 from typing import Literal
 
 load_dotenv()
@@ -257,7 +258,68 @@ def list_symptoms(
 
         return [dict(row) for row in result.mappings().all()]
     
-    
+
+HELSINKI = ZoneInfo("Europe/Helsinki")
+
+
+@app.get("/symptom-entries")
+def list_symptom_entries(
+    days: int = Query(default=7),
+    user_id: UUID = Depends(get_current_user_id),
+):
+    if days not in (7, 30):
+        raise HTTPException(
+            status_code=422,
+            detail="Choose either 7 or 30 days.",
+        )
+    today = datetime.now(HELSINKI).date()
+    first_day = today - timedelta(days=days - 1)
+    tomorrow = today + timedelta(days=1)
+
+    start = datetime.combine(first_day, time.min, tzinfo=HELSINKI)
+    end = datetime.combine(tomorrow, time.min, tzinfo=HELSINKI)
+
+    with engine.connect() as conn:
+        symptoms = conn.execute(
+            text("""
+                SELECT s.id, s.label
+                FROM public.user_symptoms us
+                JOIN public.symptoms s ON s.id = us.symptom_id
+                WHERE us.user_id = :user_id AND s.is_active = true
+                ORDER BY s.category, s.sort_order, s.label
+            """),
+            {"user_id": user_id},
+        ).mappings().all()
+
+        entries = conn.execute(
+            text("""
+                SELECT
+                    se.id,
+                    se.symptom_id,
+                    se.severity,
+                    ci.created_at AS recorded_at,
+                    CAST(
+                        ci.created_at AT TIME ZONE 'Europe/Helsinki' AS date
+                    ) AS logged_date,
+                    ci.note
+                FROM public.symptom_entries se
+                JOIN public.check_ins ci ON ci.id = se.check_in_id
+                WHERE se.user_id = :user_id
+                    AND ci.user_id = :user_id
+                    AND ci.created_at >= :start
+                    AND ci.created_at < :end
+                ORDER BY ci.created_at, se.id
+            """),
+            {"user_id": user_id, "start": start, "end": end},
+        ).mappings().all()
+
+    return {
+        "dates": [first_day + timedelta(days=i) for i in range(days)],
+        "symptoms": [dict(row) for row in symptoms],
+        "entries": [dict(row) for row in entries],
+    }
+
+
 # # =========== POST ENDPOINTS ===========
 
 # @app.post("/check_ins")

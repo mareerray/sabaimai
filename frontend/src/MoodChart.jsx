@@ -168,6 +168,10 @@ export default function MoodChart() {
 
     chartData.sort((a, b) => a.timestamp - b.timestamp);
 
+    const newestFirst = [...entries].sort(
+        (a, b) => b.timestamp - a.timestamp
+    );
+
     return (
         <section
             className="dashboard-panel dashboard-panel-wide mood-chart-panel"
@@ -282,7 +286,7 @@ export default function MoodChart() {
                         <summary>Read your check-ins</summary>
 
                         <ul>
-                            {entries.map((entry) => (
+                            {newestFirst.map((entry) => (
                                 <li key={entry.id}>
                                     <time dateTime={entry.created_at}>
                                         {formatDateTime(entry.timestamp)}
