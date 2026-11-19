@@ -119,6 +119,12 @@ export default function EnergyChart({ month }) {
     const entries = monthly?.entries ?? rollingEntries;
     const xDomain = monthly?.domain ?? [start.getTime(), end.getTime()];
 
+    const monthTicks = monthly
+    ? [2, 6, 10, 14, 18, 22, 26, 30].map(
+        (day) => monthly.domain[0] + (day - 1) * 86_400_000
+    )
+    : undefined;
+
     const tickCount = 6;
 
     const dateTicks = Array.from({ length: tickCount }, (_, index) => {
@@ -195,9 +201,9 @@ export default function EnergyChart({ month }) {
                                         type="number"
                                         scale="time"
                                         domain={xDomain}
-                                        ticks={dateTicks}
+                                        ticks={monthly ? monthTicks : dateTicks}
                                         tickFormatter={monthly ? formatMonthAxisDate : formatDate}
-                                        interval={0}
+                                        minTickGap={monthly ? 8 : 24}
                                         padding={{ left: 16, right: 16 }}
                                         stroke="var(--color-text)"
                                         tick={{ fontSize: 12 }}
