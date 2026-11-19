@@ -1,8 +1,7 @@
 .history-page {
     width: 100%;
-    max-width: 960px;
+    max-width: 760px;
     margin-inline: auto;
-    padding: 1rem;
     box-sizing: border-box;
 }
 
@@ -11,6 +10,12 @@
     align-items: center;
     min-height: 44px;
     color: var(--color-text);
+}
+
+.history-heading {
+    margin: 0.5rem 0 0.5rem;
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    line-height: 1.2;
 }
 
 .history-month-nav {

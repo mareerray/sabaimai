@@ -38,7 +38,7 @@ export default function HistoryPage() {
                 Back to Dashboard
             </Link>
 
-            <h1>Your monthly history</h1>
+            <h1 className="history-heading">Your monthly history</h1>
 
             <div className="history-month-nav" role="group" aria-label="Browse months">
                 <button

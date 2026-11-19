@@ -93,4 +93,10 @@
     .dashboard-heading {
         margin-bottom: 10px;
     }
+
+    .dashboard-history-link {
+        min-height: 32px;
+        padding: 0 0.6rem;
+        font-size: 0.875rem;
+    }
 }
