@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import MoodChart from "./MoodChart";
 import EnergyChart from "./EnergyChart";
 import WaterIntake from "./WaterIntake";
@@ -21,11 +22,17 @@ export default function DashboardPage() {
                 <p>A little perspective on how you've been feeling.</p>
             </div>
 
+            <div className="dashboard-history-row">
+                <Link to="/history" className="dashboard-history-link">
+                    Browse by month
+                </Link>
+            </div>
+
             <div className="dashboard-grid">
 
                 <RecentCheckins totalGlasses={totalGlasses} />
 
-                <WaterIntake 
+                <WaterIntake
                     totalGlasses={totalGlasses}
                     setTotalGlasses={setTotalGlasses}
                 />

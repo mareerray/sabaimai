@@ -1,0 +1,77 @@
+.history-page {
+    width: 100%;
+    max-width: 960px;
+    margin-inline: auto;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.history-back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text);
+}
+
+.history-month-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block: 1rem;
+}
+
+.history-month-label {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 0;
+    text-align: center;
+    font-weight: 600;
+}
+
+.history-month-nav button {
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+}
+
+.history-month-nav button:disabled {
+    opacity: 0.55;
+}
+
+.history-page :is(a, button):focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+}
+
+.history-chart-panel {
+    min-width: 0;
+    margin-block: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-surface);
+}
+
+@media (min-width: 520px) {
+    .history-month-nav {
+        grid-template-columns: 1fr auto 1fr;
+        gap: 1rem;
+    }
+
+    .history-month-label {
+        grid-column: 2;
+    }
+
+    .history-month-nav button:first-child {
+        justify-self: end;
+    }
+
+    .history-month-nav button:last-child {
+        justify-self: start;
+    }
+}

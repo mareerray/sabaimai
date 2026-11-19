@@ -14,6 +14,7 @@ import AppLayout from "./AppLayout";
 import DashboardPage from "./DashboardPage";
 import SupportPage from "./Supportpage";
 import BreathingPage from "./BreathingPage";
+import HistoryPage from "./HistoryPage";
 import { LogIn, LogOut } from "lucide-react";
 import "./App.css";
 
@@ -150,6 +151,7 @@ function App() {
         }
       >
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/history" element={<HistoryPage />} />
         <Route path="/cycle" element={<CyclePage />} />
         <Route path="/support" element={<SupportPage />} />
         <Route path="/breathing/:exerciseId" element={<BreathingPage />} />
