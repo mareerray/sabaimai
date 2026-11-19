@@ -19,14 +19,6 @@ const MOODS = {
     5: "Great",
 };
 
-function localDayKey(date) {
-    return [
-        date.getFullYear(),
-        date.getMonth(),
-        date.getDate(),
-    ].join("-");
-}
-
 function formatDate(timestamp) {
     return new Date(timestamp).toLocaleDateString(undefined, {
         day: "numeric",
@@ -142,29 +134,13 @@ export default function MoodChart() {
         }))
         .filter(
             (log) =>
+                log.mood != null &&
                 log.timestamp >= start.getTime() &&
                 log.timestamp <= end.getTime()
         )
         .sort((a, b) => a.timestamp - b.timestamp);
 
     const chartData = [...entries];
-
-    const loggedDays = new Set(
-        entries.map((entry) => localDayKey(new Date(entry.timestamp)))
-    );
-
-    // Add an empty point for each unlogged calendar day.
-    for (let index = 0; index < days; index += 1) {
-        const date = new Date(start);
-        date.setDate(start.getDate() + index);
-
-        if (!loggedDays.has(localDayKey(date))) {
-            chartData.push({
-                timestamp: date.getTime(),
-                mood: null,
-            });
-        }
-    }
 
     chartData.sort((a, b) => a.timestamp - b.timestamp);
 

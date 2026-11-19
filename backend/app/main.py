@@ -44,7 +44,7 @@ class TrackedSymptomsUpdate(BaseModel):
 
 
 class CheckInCreate(BaseModel):
-    mood: int = Field(ge=1, le=5)
+    mood: int | None = Field(default=None, ge=1, le=5)
     energy: int | None = Field(default=None, ge=1, le=5)
     note: str | None = None
     symptoms: list[SymptomEntryCreate] = Field(default_factory=list, max_length=50)

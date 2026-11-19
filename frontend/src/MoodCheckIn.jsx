@@ -35,11 +35,11 @@ function getLocalDateString() {
 export default function MoodCheckIn({ onClose }) {
     const [mood, setMood] = useState(null);
     const [energy, setEnergy] = useState(null);
+    const [bleeding, setBleeding] = useState(null);
     const [note, setNote] = useState("");
     const [saved, setSaved] = useState(false);
     const [error, setError] = useState("");
     const [isSaving, setIsSaving] = useState(false);
-    const [bleeding, setBleeding] = useState(null);
     const [cycleNote, setCycleNote] = useState("");
 
     const [library, setLibrary] = useState([]);
@@ -152,7 +152,20 @@ export default function MoodCheckIn({ onClose }) {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        if (mood === null || isSaving || saved) return;
+        if (isSaving || saved) return;
+
+        const hasAnything =
+            mood !== null ||
+            energy !== null ||
+            bleeding !== null ||
+            note.trim() !== "" ||
+            cycleNote.trim() !== "" ||
+            Object.keys(ratings).length > 0;
+
+        if (!hasAnything) {
+            setError("Would you like to add something before saving?");
+            return;
+        }
 
         setError("");
         setIsSaving(true);
@@ -231,6 +244,7 @@ export default function MoodCheckIn({ onClose }) {
             setIsSaving(false);
         }
     };
+
     return (
         <section className="mood-checkin">
 
@@ -413,7 +427,7 @@ export default function MoodCheckIn({ onClose }) {
                     />
                 )}
 
-                <button type="submit" disabled={mood === null || isSaving || saved}>
+                <button type="submit" disabled={isSaving || saved}>
                     {isSaving ? "Saving…" : saved ? "Saved" : "Save check-in"}
                 </button>
             </form>
