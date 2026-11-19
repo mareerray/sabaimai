@@ -4,7 +4,7 @@
 --color-surface: #cec4df;
 --color-surface-blur: #cec4dfbf;
 --color-text: #51445f;
---color-text-muted: #51445fc4;
+--color-text-muted: #51445f91;
 
 --color-pale-theme: #ffeeee;
 
@@ -24,8 +24,8 @@
 
 /* Deep plum accent */
 --color-accent: #604574;
---color-lilac-pale: #e1d4ef;
---color-lilac: #eddafc;
+--color-lilac-pale: #ccbfd9;
+--color-lilac: #c3b7d7;
 
 /* Wallpaper controls */
 --wallpaper-blur: 0.8px;
