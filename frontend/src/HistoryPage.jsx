@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import SymptomHeatmap from "./SymptomHeatmap";
 import "./HistoryPage.css";
 
 const monthFormatter = new Intl.DateTimeFormat("en-GB", {
@@ -29,6 +30,7 @@ function shiftMonth(monthStart, amount) {
 
 export default function HistoryPage() {
     const [selectedMonth, setSelectedMonth] = useState(getCurrentMonth);
+    const monthKey = new Date(selectedMonth).toISOString().slice(0, 7);
     const monthLabel = monthFormatter.format(selectedMonth);
     const isCurrentMonth = selectedMonth >= getCurrentMonth();
 
@@ -71,10 +73,7 @@ export default function HistoryPage() {
                 {/* Add the monthly energy chart here. */}
             </section>
 
-            <section className="history-chart-panel" aria-labelledby="history-symptoms">
-                <h2 id="history-symptoms">Symptoms over time</h2>
-                {/* Add the monthly symptom heatmap here. */}
-            </section>
+            <SymptomHeatmap key={monthKey} month={monthKey} />
         </main>
     );
 }

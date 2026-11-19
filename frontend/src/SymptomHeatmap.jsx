@@ -21,11 +21,15 @@ function formatDay(day) {
     return dateLabel.format(new Date(`${day}T00:00:00Z`));
 }
 
-export default function SymptomHeatmap() {
+export default function SymptomHeatmap({month} = {}) {
     const [days, setDays] = useState(7);
     const [data, setData] = useState(null);
     const [error, setError] = useState("");
     const [selected, setSelected] = useState(null);
+
+    const query = month
+        ? `month=${encodeURIComponent(month)}`
+        : "days=30";
 
     useEffect(() => {
         const controller = new AbortController();
@@ -40,7 +44,7 @@ export default function SymptomHeatmap() {
                 }
 
                 const response = await fetch(
-                    `${import.meta.env.VITE_API_URL}/symptom-entries?days=30`,
+                    `${import.meta.env.VITE_API_URL}/symptom-entries?${query}`,
                     {
                         signal: controller.signal,
                         headers: {
@@ -64,7 +68,7 @@ export default function SymptomHeatmap() {
 
         load();
         return () => controller.abort();
-    }, []);
+    }, [query]);
 
     function changeRange(nextDays) {
         if (nextDays === days) return;
@@ -73,7 +77,8 @@ export default function SymptomHeatmap() {
         setDays(nextDays);
     }
 
-    const visibleDates = data?.dates.slice(-days) ?? [];
+    const dates = data?.dates ?? [];
+    const visibleDates = month ? dates : dates.slice(-days);
     const byCell = new Map();
 
     for (const entry of data?.entries ?? []) {
@@ -89,6 +94,7 @@ export default function SymptomHeatmap() {
         >
             <h2 id="symptom-heatmap-heading">Symptoms over time</h2>
 
+            {!month &&  (  
             <div className="heatmap-range" role="group" aria-label="Date range">
                 {[7, 30].map((range) => (
                     <button
@@ -101,6 +107,7 @@ export default function SymptomHeatmap() {
                     </button>
                 ))}
             </div>
+            )}
 
             {error ? (
                 <p role="alert">{error}</p>

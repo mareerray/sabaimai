@@ -265,19 +265,31 @@ HELSINKI = ZoneInfo("Europe/Helsinki")
 @app.get("/symptom-entries")
 def list_symptom_entries(
     days: int = Query(default=7),
+    month: str | None = Query(default=None, pattern=r"^\d{4}-\d{2}$"),
     user_id: UUID = Depends(get_current_user_id),
 ):
-    if days not in (7, 30):
-        raise HTTPException(
-            status_code=422,
-            detail="Choose either 7 or 30 days.",
-        )
-    today = datetime.now(HELSINKI).date()
-    first_day = today - timedelta(days=days - 1)
-    tomorrow = today + timedelta(days=1)
+    if month is not None:
+        try:
+            first_day = date.fromisoformat(f"{month}-01")
+            # Move into the next month, then go back to its first day.
+            end_day = (first_day + timedelta(days=32)).replace(day=1)
+        except (ValueError, OverflowError):
+            raise HTTPException(
+                status_code=422,
+                detail="Please choose a valid month in YYYY-MM format.",
+            )
+    else:
+        if days not in (7, 30):
+            raise HTTPException(
+                status_code=422,
+                detail="Choose either 7 or 30 days.",
+            )
+        today = datetime.now(HELSINKI).date()
+        first_day = today - timedelta(days=days - 1)
+        end_day = today + timedelta(days=1)
 
     start = datetime.combine(first_day, time.min, tzinfo=HELSINKI)
-    end = datetime.combine(tomorrow, time.min, tzinfo=HELSINKI)
+    end = datetime.combine(end_day, time.min, tzinfo=HELSINKI)
 
     with engine.connect() as conn:
         symptoms = conn.execute(
@@ -313,36 +325,17 @@ def list_symptom_entries(
             {"user_id": user_id, "start": start, "end": end},
         ).mappings().all()
 
-    return {
-        "dates": [first_day + timedelta(days=i) for i in range(days)],
-        "symptoms": [dict(row) for row in symptoms],
-        "entries": [dict(row) for row in entries],
-    }
+        return {
+            "dates": [
+                first_day + timedelta(days=i) 
+                for i in range((end_day - first_day).days)
+            ],
+            "symptoms": [dict(row) for row in symptoms],
+            "entries": [dict(row) for row in entries],
+        }
 
 
 # # =========== POST ENDPOINTS ===========
-
-# @app.post("/check_ins")
-# def create_check_in(
-#     log: CheckInCreate,
-#     user_id: UUID = Depends(get_current_user_id),
-# ):
-#     with engine.begin() as conn:
-#         result = conn.execute(
-#             text("""
-#                 INSERT INTO public.check_ins (user_id, mood, energy, note)
-#                 VALUES (:user_id, :mood, :energy, :note)
-#                 RETURNING id, mood, energy, note, created_at
-#             """),
-#             {
-#                 "user_id": user_id,
-#                 "mood": log.mood,
-#                 "energy": log.energy,
-#                 "note": log.note,
-#             },
-#         )
-
-#         return dict(result.mappings().one())
 
 @app.post("/check_ins")
 def create_check_in(
