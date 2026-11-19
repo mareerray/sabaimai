@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { formatMonthAxisDate, getMonthlyPoints } from "./components/checkInMonth";
 import {
     Bar,
     BarChart,
@@ -35,7 +36,7 @@ function formatDateTime(timestamp) {
     });
 }
 
-export default function EnergyChart() {
+export default function EnergyChart({ month }) {
     const [logs, setLogs] = useState([]);
     const [days, setDays] = useState(7);
     const [loading, setLoading] = useState(true);
@@ -46,6 +47,8 @@ export default function EnergyChart() {
         let ignore = false;
 
         async function loadEnergy() {
+            setLoading(true);
+            setError("");
             try {
                 const { data, error: sessionError } =
                     await supabase.auth.getSession();
@@ -99,7 +102,7 @@ export default function EnergyChart() {
     start.setHours(0, 0, 0, 0);
     start.setDate(start.getDate() - (days - 1));
 
-    const entries = logs
+    const rollingEntries = logs
         .filter((log) => log.energy !== null && log.energy !== undefined)
         .map((log) => ({
             ...log,
@@ -112,16 +115,17 @@ export default function EnergyChart() {
         )
         .sort((a, b) => a.timestamp - b.timestamp);
 
-    // Pick four dates spread across the selected period.
-    const dateTicks = Array.from({ length: 4 }, (_, index) => {
-        const date = new Date(start);
+    const monthly = month ? getMonthlyPoints(logs, month, "energy") : null;
+    const entries = monthly?.entries ?? rollingEntries;
+    const xDomain = monthly?.domain ?? [start.getTime(), end.getTime()];
 
-        const dayOffset = Math.round(
-            (index * (days - 1)) / 3
-        );
+    const tickCount = 6;
+
+    const dateTicks = Array.from({ length: tickCount }, (_, index) => {
+        const date = new Date(start);
+        const dayOffset = Math.round((index * (days - 1)) / (tickCount - 1));
 
         date.setDate(date.getDate() + dayOffset);
-
         return date.getTime();
     });
 
@@ -133,18 +137,20 @@ export default function EnergyChart() {
             <div className="energy-chart-header">
                 <h2 id="energy-chart-heading">Energy trend</h2>
 
-                <div className="energy-chart-range" role="group" aria-label="Date range">
-                    {[7, 30].map((range) => (
-                        <button
-                            key={range}
-                            type="button"
-                            aria-pressed={days === range}
-                            onClick={() => setDays(range)}
-                        >
-                            {range} days
-                        </button>
-                    ))}
-                </div>
+                {!month && (
+                    <div className="energy-chart-range" role="group" aria-label="Date range">
+                        {[7, 30].map((range) => (
+                            <button
+                                key={range}
+                                type="button"
+                                aria-pressed={days === range}
+                                onClick={() => setDays(range)}
+                            >
+                                {range} days
+                            </button>
+                        ))}
+                    </div>
+                )}
             </div>
 
             {loading ? (
@@ -167,64 +173,72 @@ export default function EnergyChart() {
                 </p>
             ) : (
                 <>
-                    <div className="energy-chart-canvas">
-                        <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-                            <BarChart
-                                data={entries}
-                                margin={{ top: 16, right: 16, bottom: 8, left: 0 }}
-                            >
-                                <CartesianGrid
-                                    vertical={false}
-                                    stroke="var(--color-border)"
-                                    strokeDasharray="3 5"
-                                />
+                    <div
+                        className={month ? "history-chart-scroll" : undefined}
+                        role={month ? "region" : undefined}
+                        aria-label={month ? "Monthly energy chart" : undefined}
+                        tabIndex={month ? 0 : undefined}>
+                        <div className={`energy-chart-canvas${month ? " history-chart-wide" : ""}`}>
+                            <ResponsiveContainer width="100%" height="100%" minWidth={0}>
+                                <BarChart
+                                    data={entries}
+                                    margin={{ top: 16, right: 16, bottom: 8, left: 0 }}
+                                >
+                                    <CartesianGrid
+                                        vertical={false}
+                                        stroke="var(--color-border)"
+                                        strokeDasharray="3 5"
+                                    />
 
-                                <XAxis
-                                    dataKey="timestamp"
-                                    type="number"
-                                    scale="time"
-                                    domain={[start.getTime(), end.getTime()]}
-                                    ticks={dateTicks}
-                                    tickFormatter={formatDate}
-                                    interval={0}
-                                    padding={{ left: 16, right: 16 }}
-                                    stroke="var(--color-text)"
-                                    tick={{ fontSize: 12 }}
-                                    tickMargin={8}
-                                    axisLine={false}
-                                    tickLine={false}
-                                />
+                                    <XAxis
+                                        dataKey={monthly ? "chartX" : "timestamp"}
+                                        type="number"
+                                        scale="time"
+                                        domain={xDomain}
+                                        ticks={dateTicks}
+                                        tickFormatter={monthly ? formatMonthAxisDate : formatDate}
+                                        interval={0}
+                                        padding={{ left: 16, right: 16 }}
+                                        stroke="var(--color-text)"
+                                        tick={{ fontSize: 12 }}
+                                        tickMargin={8}
+                                        axisLine={false}
+                                        tickLine={false}
+                                    />
 
-                                <YAxis
-                                    domain={[0, 5]}
-                                    ticks={[1, 2, 3, 4, 5]}
-                                    tickFormatter={(value) => ENERGY_LABELS[value]}
-                                    width={78}
-                                    tick={{
-                                        fill: "var(--color-text)",
-                                        fontSize: 12,
-                                        fontWeight: 400,
-                                    }}
-                                    tickMargin={8}
-                                    axisLine={false}
-                                    tickLine={false}
-                                />
+                                    <YAxis
+                                        domain={[0, 5]}
+                                        ticks={[1, 2, 3, 4, 5]}
+                                        tickFormatter={(value) => ENERGY_LABELS[value]}
+                                        width={78}
+                                        tick={{
+                                            fill: "var(--color-text)",
+                                            fontSize: 12,
+                                            fontWeight: 400,
+                                        }}
+                                        tickMargin={8}
+                                        axisLine={false}
+                                        tickLine={false}
+                                    />
 
-                                <Tooltip
-                                    formatter={(value) => [ENERGY_LABELS[value], "Energy"]}
-                                    labelFormatter={(timestamp) => formatDateTime(timestamp)}
-                                />
+                                    <Tooltip
+                                        formatter={(value) => [ENERGY_LABELS[value], "Energy"]}
+                                        labelFormatter={(_axisValue, payload) => {
+                                            const timestamp = payload?.[0]?.payload?.timestamp;
+                                            return timestamp == null ? "" : formatDateTime(timestamp);
+                                        }}
+                                    />
 
-                                <Bar
-                                    dataKey="energy"
-                                    name="Energy"
-                                    fill="var(--color-accent)"
-                                    radius={[6, 6, 0, 0]}
-                                    barSize={24}
-                                />
-                            </BarChart>
-                        </ResponsiveContainer>
-
+                                    <Bar
+                                        dataKey="energy"
+                                        name="Energy"
+                                        fill="var(--color-accent)"
+                                        radius={[6, 6, 0, 0]}
+                                    // barSize={32}
+                                    />
+                                </BarChart>
+                            </ResponsiveContainer>
+                        </div>
                     </div>
                     <p className="energy-chart-note">
                         Each bar is an energy check-in. Spaces simply mean no

@@ -128,6 +128,7 @@ export default function RecentCheckins({ totalGlasses }) {
                     const latestCheckIn = todaysCheckIns[0] ?? null;
                     const latestMood = todaysCheckIns.find((entry) => entry.mood != null);
                     const latestEnergy = todaysCheckIns.find((entry) => entry.energy != null);
+                    const latestNote = todaysCheckIns.find((entry) => entry.note?.trim());
 
                     setCheckIn(
                         latestCheckIn
@@ -135,6 +136,7 @@ export default function RecentCheckins({ totalGlasses }) {
                                 ...latestCheckIn,
                                 mood: latestMood?.mood ?? null,
                                 energy: latestEnergy?.energy ?? null,
+                                note: latestNote?.note ?? null,
                             }
                             : null
                     );

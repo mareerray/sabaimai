@@ -150,6 +150,17 @@ export default function MoodChart({ month }) {
             (day) => monthly.domain[0] + (day - 1) * 86_400_000
         )
         : undefined;
+
+    const tickCount = 6;
+
+    const rollingTicks = Array.from({ length: tickCount }, (_, index) => {
+        const date = new Date(start);
+        const dayOffset = Math.round((index * (days - 1)) / (tickCount - 1));
+
+        date.setDate(date.getDate() + dayOffset);
+        return date.getTime();
+    });
+
     const chartData = entries;
 
     const newestFirst = [...entries].sort(
@@ -230,9 +241,8 @@ export default function MoodChart({ month }) {
                                         scale="time"
                                         domain={xDomain}
                                         tickFormatter={monthly ? formatMonthAxisDate : formatDate}
-                                        ticks={monthTicks}
-                                        intervals={monthly ? 0 : undefined}
-                                        tickCount={monthly ? undefined : 4}
+                                        ticks={monthly ? monthTicks : rollingTicks}
+                                        intervals={monthly ? undefined : 0}
                                         minTickGap={monthly ? 8 : 24}
                                         stroke="var(--color-text)"
                                         tick={{ fontSize: 12 }}

@@ -84,7 +84,8 @@
     font-size: 0.875rem;
 }
 
-.heatmap-cell[data-severity="0"] {
+/* Ver 1 - muted violet */
+/* .heatmap-cell[data-severity="0"] {
     background: var(--color-lilac-pale);
 }
 
@@ -99,6 +100,40 @@
 .heatmap-cell[data-severity="3"] {
     background: var(--color-accent);
     color: var(--color-background);
+} */
+
+/* Ver 2 - softer colors */
+/* .heatmap-cell[data-severity="0"] {
+    background: #c9c0d8;
+}
+
+.heatmap-cell[data-severity="1"] {
+    background: #f4e2df;
+}
+
+.heatmap-cell[data-severity="2"] {
+    background: #e8ceca;
+}
+
+.heatmap-cell[data-severity="3"] {
+    background: #dcbbb6;
+} */
+
+/* Ver 3 - muted blush */
+.heatmap-cell[data-severity="0"] {
+    background: #c9c0d8;
+}
+
+.heatmap-cell[data-severity="1"] {
+    background: #f4e0e4;
+}
+
+.heatmap-cell[data-severity="2"] {
+    background: #e8ccd2;
+}
+
+.heatmap-cell[data-severity="3"] {
+    background: #dcb8c0;
 }
 
 /* Make adjacent days touch, with a little space between symptom rows. */
