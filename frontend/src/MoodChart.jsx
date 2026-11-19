@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { formatMonthAxisDate, getMonthlyPoints } from "./components/checkInMonth";
 import {
     CartesianGrid,
     Line,
@@ -51,7 +52,7 @@ function MoodTooltip({ active, payload }) {
     );
 }
 
-export default function MoodChart() {
+export default function MoodChart({ month }) {
     const [logs, setLogs] = useState([]);
     const [days, setDays] = useState(7);
     const [loading, setLoading] = useState(true);
@@ -127,7 +128,7 @@ export default function MoodChart() {
     start.setHours(0, 0, 0, 0);
     start.setDate(start.getDate() - (days - 1));
 
-    const entries = logs
+    const rollingEntries = logs
         .map((log) => ({
             ...log,
             timestamp: new Date(log.created_at).getTime(),
@@ -140,9 +141,16 @@ export default function MoodChart() {
         )
         .sort((a, b) => a.timestamp - b.timestamp);
 
-    const chartData = [...entries];
+    const monthly = month ? getMonthlyPoints(logs, month, "mood") : null;
+    const entries = monthly?.entries ?? rollingEntries;
 
-    chartData.sort((a, b) => a.timestamp - b.timestamp);
+    const xDomain = monthly?.domain ?? [start.getTime(), end.getTime()];
+    const monthTicks = monthly
+        ? [2, 6, 10, 14, 18, 22, 26, 30].map(
+            (day) => monthly.domain[0] + (day - 1) * 86_400_000
+        )
+        : undefined;
+    const chartData = entries;
 
     const newestFirst = [...entries].sort(
         (a, b) => b.timestamp - a.timestamp
@@ -157,18 +165,20 @@ export default function MoodChart() {
             <div className="mood-chart-header">
                 <h2 id="mood-chart-heading">Mood over time</h2>
 
-                <div className="mood-chart-range" role="group" aria-label="Date range">
-                    {[7, 30].map((range) => (
-                        <button
-                            key={range}
-                            type="button"
-                            aria-pressed={days === range}
-                            onClick={() => setDays(range)}
-                        >
-                            {range} days
-                        </button>
-                    ))}
-                </div>
+                {!month && (
+                    <div className="mood-chart-range" role="group" aria-label="Date range">
+                        {[7, 30].map((range) => (
+                            <button
+                                key={range}
+                                type="button"
+                                aria-pressed={days === range}
+                                onClick={() => setDays(range)}
+                            >
+                                {range} days
+                            </button>
+                        ))}
+                    </div>
+                )}
             </div>
 
             {loading ? (
@@ -195,69 +205,76 @@ export default function MoodChart() {
                         Each dot is one check-in. Gaps leave room for days without
                         an entry.
                     </p>
+                    <div
+                        className={month ? "history-chart-scroll" : undefined}
+                        role={month ? "region" : undefined}
+                        aria-label={month ? "Monthly mood chart" : undefined}
+                        tabIndex={month ? 0 : undefined}
+                    >
+                        <div className={`mood-chart-canvas${month ? " history-chart-wide" : ""}`}>
+                            <ResponsiveContainer width="100%" height="100%" minWidth={0}>
+                                <LineChart
+                                    data={chartData}
+                                    margin={{ top: 16, right: 16, bottom: 8, left: 0 }}
+                                    accessibilityLayer
+                                >
+                                    <CartesianGrid
+                                        vertical={false}
+                                        stroke="var(--color-border)"
+                                        strokeDasharray="3 5"
+                                    />
 
-                    <div className="mood-chart-canvas">
-                        <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-                            <LineChart
-                                data={chartData}
-                                margin={{ top: 16, right: 16, bottom: 8, left: 0 }}
-                                accessibilityLayer
-                            >
-                                <CartesianGrid
-                                    vertical={false}
-                                    stroke="var(--color-border)"
-                                    strokeDasharray="3 5"
-                                />
+                                    <XAxis
+                                        dataKey={monthly ? "chartX" : "timestamp"}
+                                        type="number"
+                                        scale="time"
+                                        domain={xDomain}
+                                        tickFormatter={monthly ? formatMonthAxisDate : formatDate}
+                                        ticks={monthTicks}
+                                        intervals={monthly ? 0 : undefined}
+                                        tickCount={monthly ? undefined : 4}
+                                        minTickGap={monthly ? 8 : 24}
+                                        stroke="var(--color-text)"
+                                        tick={{ fontSize: 12 }}
+                                    />
 
-                                <XAxis
-                                    dataKey="timestamp"
-                                    type="number"
-                                    scale="time"
-                                    domain={[start.getTime(), end.getTime()]}
-                                    tickFormatter={formatDate}
-                                    tickCount={4}
-                                    minTickGap={24}
-                                    stroke="var(--color-text)"
-                                    tick={{ fontSize: 12 }}
-                                />
+                                    <YAxis
+                                        domain={[1, 5]}
+                                        ticks={[1, 2, 3, 4, 5]}
+                                        tickFormatter={(value) => MOODS[value]}
+                                        width={78}
+                                        tick={{
+                                            fill: "var(--color-text)",
+                                            fontSize: 12,
+                                            fontWeight: 400,
+                                        }}
+                                        tickMargin={8}
+                                        axisLine={false}
+                                        tickLine={false}
+                                    />
 
-                                <YAxis
-                                    domain={[1, 5]}
-                                    ticks={[1, 2, 3, 4, 5]}
-                                    tickFormatter={(value) => MOODS[value]}
-                                    width={78}
-                                    tick={{
-                                        fill: "var(--color-text)",
-                                        fontSize: 12,
-                                        fontWeight: 400,
-                                    }}
-                                    tickMargin={8}
-                                    axisLine={false}
-                                    tickLine={false}
-                                />
+                                    <Tooltip content={<MoodTooltip />} />
 
-                                <Tooltip content={<MoodTooltip />} />
-
-                                <Line
-                                    type="linear"
-                                    dataKey="mood"
-                                    name="Mood"
-                                    stroke="var(--color-text)"
-                                    strokeWidth={2}
-                                    connectNulls={false}
-                                    isAnimationActive={false}
-                                    dot={{
-                                        r: 3,
-                                        fill: "var(--color-primary)",
-                                        stroke: "var(--color-text)",
-                                        strokeWidth: 1.5,
-                                    }}
-                                    activeDot={{ r: 5 }}
-                                />
-                            </LineChart>
-                        </ResponsiveContainer>
+                                    <Line
+                                        type="linear"
+                                        dataKey="mood"
+                                        name="Mood"
+                                        stroke="var(--color-text)"
+                                        strokeWidth={2}
+                                        connectNulls={false}
+                                        isAnimationActive={false}
+                                        dot={{
+                                            r: 3,
+                                            fill: "var(--color-primary)",
+                                            stroke: "var(--color-text)",
+                                            strokeWidth: 1.5,
+                                        }}
+                                        activeDot={{ r: 5 }}
+                                    />
+                                </LineChart>
+                            </ResponsiveContainer>
+                        </div>
                     </div>
-
                     <details className="mood-chart-details">
                         <summary>Read your check-ins</summary>
 

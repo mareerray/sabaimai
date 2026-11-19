@@ -110,3 +110,23 @@
         font-size: 0.7rem;
     }
 }
+
+.mood-chart-panel {
+    min-width: 0;
+}
+
+.history-chart-scroll {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.mood-chart-canvas.history-chart-wide {
+    min-width: 440px;
+    height: 240px;
+}
+
+.history-chart-scroll:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}

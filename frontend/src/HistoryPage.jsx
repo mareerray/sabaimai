@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import MoodChart from "./MoodChart";
+import EnergyChart from "./EnergyChart";
 import SymptomHeatmap from "./SymptomHeatmap";
 import "./HistoryPage.css";
 
@@ -63,16 +65,10 @@ export default function HistoryPage() {
                 </button>
             </div>
 
-            <section className="history-chart-panel" aria-labelledby="history-mood">
-                <h2 id="history-mood">Mood over time</h2>
-                {/* Add the monthly mood chart here. */}
-            </section>
-
-            <section className="history-chart-panel" aria-labelledby="history-energy">
-                <h2 id="history-energy">Energy over time</h2>
-                {/* Add the monthly energy chart here. */}
-            </section>
-
+            <MoodChart month={monthKey} />
+            <div className="history-chart-spacer" aria-hidden="true"></div>
+            <EnergyChart month={monthKey} />
+            <div className="history-chart-spacer" aria-hidden="true"></div>
             <SymptomHeatmap key={monthKey} month={monthKey} />
         </main>
     );
