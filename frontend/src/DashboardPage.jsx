@@ -11,7 +11,7 @@ export default function DashboardPage() {
     const [totalGlasses, setTotalGlasses] = useState(0);
 
     return (
-        <section aria-labelledby="dashboard-heading">
+        <section aria-labelledby="dashboard-heading" className="dashboard-page">
             <div className="dashboard-heading">
                 {/* <p className="dashboard-eyebrow">Dashboard</p> */}
 
