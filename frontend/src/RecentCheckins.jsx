@@ -125,7 +125,19 @@ export default function RecentCheckins({ totalGlasses }) {
                 );
 
                 if (!ignore) {
-                    setCheckIn(todaysCheckIns[0] ?? null);
+                    const latestCheckIn = todaysCheckIns[0] ?? null;
+                    const latestMood = todaysCheckIns.find((entry) => entry.mood != null);
+                    const latestEnergy = todaysCheckIns.find((entry) => entry.energy != null);
+
+                    setCheckIn(
+                        latestCheckIn
+                            ? {
+                                ...latestCheckIn,
+                                mood: latestMood?.mood ?? null,
+                                energy: latestEnergy?.energy ?? null,
+                            }
+                            : null
+                    );
                     setCycleEntry(todaysCycleEntry ?? null);
                 }
             } catch (err) {
@@ -182,7 +194,7 @@ export default function RecentCheckins({ totalGlasses }) {
                 </div>
             ) : (
                 <>
-                    {!checkIn && <p>No mood check-in yet today.</p>}
+                    {!checkIn && <p>No check-ins yet today.</p>}
                     <div className="today-content">
                         <div className="today-summary">
                             <ul className="today-list">
@@ -242,7 +254,7 @@ export default function RecentCheckins({ totalGlasses }) {
                         <div className="today-notes">
                             {checkIn?.note?.trim() && (
                                 <p className="today-note">
-                                    Note: {checkIn.note} 
+                                    Note: {checkIn.note}
                                 </p>
                             )}
 
