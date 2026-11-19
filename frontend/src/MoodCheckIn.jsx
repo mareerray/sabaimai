@@ -233,20 +233,24 @@ export default function MoodCheckIn({ onClose }) {
     };
     return (
         <section className="mood-checkin">
+            
             <h2 className="mood-heading checkin-title">Sabai mai?</h2>
             <form onSubmit={handleSubmit}>
+                {/* ========= Mood selection =========== */}
                 <div className="mood-buttons">
                     {MOODS.map((m) => (
                         <button
                             key={m.value}
                             type="button"
-                            onClick={() => setMood(m.value)}
+                            onClick={() => setMood(mood === m.value ? null : m.value)}
                             className={mood === m.value ? "selected" : ""}
                         >
                             {m.label}
                         </button>
                     ))}
                 </div>
+
+                {/* ========= Energy selection =========== */}
                 <h2 className="energy-heading checkin-title">Energy</h2>
                 <p className="energy-text">Would you like to note your energy today?</p>
                 <p className="energy-hint">
@@ -259,12 +263,14 @@ export default function MoodCheckIn({ onClose }) {
                             type="button"
                             className={`energy-button ${energy === value ? "energy-button-selected" : ""
                                 }`}
-                            onClick={() => setEnergy(value)}
+                            onClick={() => setEnergy(energy === value ? null : value)}
                         >
                             {value}
                         </button>
                     ))}
                 </div>
+
+                {/* ========= Symptom selection =========== */}
                 <section className="checkin-symptoms" aria-labelledby="symptoms-heading">
                     <h2 id="symptoms-heading" className="checkin-title">Symptoms</h2>
                     <p>
@@ -279,7 +285,6 @@ export default function MoodCheckIn({ onClose }) {
                     {draftIds !== null ? (
                         <fieldset disabled={savingPreferences || isSaving || saved}>
                             <legend>Choose symptoms to track</legend>
-
                             {categories.map((category) => (
                                 <details key={category}>
                                     <summary>{category}</summary>
@@ -354,19 +359,25 @@ export default function MoodCheckIn({ onClose }) {
                                         setDraftIds(trackedSymptoms.map((symptom) => symptom.id));
                                     }}
                                 >
+                                    {/* ========= Manage symptoms =========== */}
                                     {trackedSymptoms.length > 0 ? "Manage symptoms" : "Choose symptoms"}
                                 </button>
                             )}
                         </>
                     )}
                 </section>
+
+                {/* ========= Notes =========== */}
                 <textarea
                     placeholder="Anything you'd like to add? (optional)"
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                 />
+
+                {/* ========= Bleeding selection =========== */}
                 <h2 className="bleeding-heading checkin-title">Bleeding today?</h2>
                 <p className="bleeding-text">Would you like to note your bleeding today?</p>
+
                 <div className="bleeding-options">
                     {BLEEDING_LEVELS.map((level) => (
                         <button
@@ -382,7 +393,7 @@ export default function MoodCheckIn({ onClose }) {
                         </button>
                     ))}
                 </div>
-
+                {/* ========= Cycle notes =========== */}
                 {bleeding && bleeding !== "none" && (
                     <textarea
                         placeholder="Anything you'd like to remember about your cycle today? (optional)"
@@ -395,6 +406,7 @@ export default function MoodCheckIn({ onClose }) {
                     {isSaving ? "Saving…" : saved ? "Saved" : "Save check-in"}
                 </button>
             </form>
+            {/* ========= Success and Error Messages =========== */}
             {saved && <p>Thanks for checking in 💛.</p>}
             {error && <p role="alert">{error}</p>}
         </section>
