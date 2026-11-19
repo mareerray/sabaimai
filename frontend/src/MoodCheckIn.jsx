@@ -233,21 +233,26 @@ export default function MoodCheckIn({ onClose }) {
     };
     return (
         <section className="mood-checkin">
-            
+
             <h2 className="mood-heading checkin-title">Sabai mai?</h2>
             <form onSubmit={handleSubmit}>
                 {/* ========= Mood selection =========== */}
                 <div className="mood-buttons">
-                    {MOODS.map((m) => (
-                        <button
-                            key={m.value}
-                            type="button"
-                            onClick={() => setMood(mood === m.value ? null : m.value)}
-                            className={mood === m.value ? "selected" : ""}
-                        >
-                            {m.label}
-                        </button>
-                    ))}
+                    {MOODS.map((m) => {
+                        const isSelected = mood === m.value;
+                        return (
+                            <button
+                                key={m.value}
+                                type="button"
+                                className={isSelected ? "selected" : ""}
+                                aria-pressed={isSelected}
+                                onClick={() => setMood(isSelected ? null : m.value)}
+
+                            >
+                                {m.label}
+                            </button>
+                        );
+                    })}
                 </div>
 
                 {/* ========= Energy selection =========== */}
@@ -257,17 +262,20 @@ export default function MoodCheckIn({ onClose }) {
                     1 = very low energy · 5 = very high energy
                 </p>
                 <div className="energy-options">
-                    {[1, 2, 3, 4, 5].map((value) => (
-                        <button
-                            key={value}
-                            type="button"
-                            className={`energy-button ${energy === value ? "energy-button-selected" : ""
-                                }`}
-                            onClick={() => setEnergy(energy === value ? null : value)}
-                        >
-                            {value}
-                        </button>
-                    ))}
+                    {[1, 2, 3, 4, 5].map((value) => {
+                        const isSelected = energy === value;
+                        return (
+                            <button
+                                key={value}
+                                type="button"
+                                className={`energy-button ${isSelected ? "energy-button-selected" : ""}`}
+                                aria-pressed={isSelected}
+                                onClick={() => setEnergy(isSelected ? null : value)}
+                            >
+                                {value}
+                            </button>
+                        );
+                    })}
                 </div>
 
                 {/* ========= Symptom selection =========== */}
@@ -379,19 +387,22 @@ export default function MoodCheckIn({ onClose }) {
                 <p className="bleeding-text">Would you like to note your bleeding today?</p>
 
                 <div className="bleeding-options">
-                    {BLEEDING_LEVELS.map((level) => (
-                        <button
-                            key={level.value}
-                            type="button"
-                            className={`bleeding-button ${bleeding === level.value ? "bleeding-button-selected" : ""
-                                }`}
-                            onClick={() =>
-                                setBleeding(bleeding === level.value ? null : level.value)
-                            }
-                        >
-                            {level.label}
-                        </button>
-                    ))}
+                    {BLEEDING_LEVELS.map((level) => {
+                        const isSelected = bleeding === level.value;
+                        return (
+                            <button
+                                key={level.value}
+                                type="button"
+                                className={`bleeding-button ${isSelected ? "bleeding-button-selected" : ""}`}
+                                aria-pressed={isSelected}
+                                onClick={() =>
+                                    setBleeding(isSelected ? null : level.value)
+                                }
+                            >
+                                {level.label}
+                            </button>
+                        );
+                    })}
                 </div>
                 {/* ========= Cycle notes =========== */}
                 {bleeding && bleeding !== "none" && (
