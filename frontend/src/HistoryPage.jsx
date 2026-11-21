@@ -39,7 +39,7 @@ export default function HistoryPage() {
     return (
         <main className="history-page">
             <Link className="history-back-link" to="/dashboard">
-                Back to Dashboard
+                ← Back to Dashboard
             </Link>
 
             <h1 className="history-heading">Your monthly history</h1>
