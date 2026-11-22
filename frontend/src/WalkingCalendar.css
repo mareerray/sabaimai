@@ -61,7 +61,7 @@
     min-width: 0;
     min-height: 52px;
     padding: 4px 0;
-    border: 1px solid transparent;
+    border: 1px solid rgb(129 112 92 / 16%);
     border-radius: 10px;
     background: transparent;
     color: var(--color-text);
