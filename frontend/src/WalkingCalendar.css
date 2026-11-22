@@ -74,6 +74,7 @@
 }
 
 .walking-calendar-day[aria-current="date"] {
+    border: dashed 0.7px var(--color-accent);
     border-color:  var(--color-accent);
 }
 
