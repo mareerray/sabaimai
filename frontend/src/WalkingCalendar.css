@@ -53,8 +53,8 @@
 }
 
 .walking-calendar-day {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-rows: 1.25rem 19px;
     align-items: center;
     justify-content: center;
     gap: 4px;
@@ -70,7 +70,7 @@
 }
 
 .walking-calendar-day:hover {
-    background: var(--color-accent);
+    background: var(--color-text-optional-soft);
 }
 
 .walking-calendar-day[aria-current="date"] {
@@ -79,7 +79,6 @@
 
 .walking-calendar-day[aria-pressed="true"] {
     background: var(--color-secondary-soft);
-    /* box-shadow: inset 0 0 0 2px var(--color-accent); */
 }
 
 .walking-calendar button:focus-visible {
@@ -88,8 +87,8 @@
 }
 
 .walking-calendar-icon {
-    width: 19px;
-    height: 19px;
+    width: 20px;
+    height: 20px;
     color: var(--color-accent);
 }
 
