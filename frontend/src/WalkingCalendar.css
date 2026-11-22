@@ -1,0 +1,142 @@
+.walking-calendar {
+    min-width: 0;
+}
+
+.walking-calendar-header p {
+    margin-top: 0.5rem;
+}
+
+.walking-calendar-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 1.5rem 0 1rem;
+}
+
+.walking-calendar-navigation h3 {
+    margin: 0;
+    text-align: center;
+    font-size: 1.05rem;
+}
+
+.walking-calendar-navigation button,
+.walking-calendar-retry {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-secondary-soft);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.walking-calendar-navigation button {
+    font-size: 1.5rem;
+}
+
+.walking-calendar-retry {
+    padding: 0.5rem 1rem;
+    font: inherit;
+}
+
+.walking-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.walking-calendar-weekday {
+    padding: 0.5rem 0;
+    text-align: center;
+    font-size: 0.75rem;
+}
+
+.walking-calendar-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 52px;
+    padding: 4px 0;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.walking-calendar-day:hover {
+    background: var(--color-accent);
+}
+
+.walking-calendar-day[aria-current="date"] {
+    border-color:  var(--color-accent);
+}
+
+.walking-calendar-day[aria-pressed="true"] {
+    background: var(--color-secondary-soft);
+    /* box-shadow: inset 0 0 0 2px var(--color-accent); */
+}
+
+.walking-calendar button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.walking-calendar-icon {
+    width: 19px;
+    height: 19px;
+    color: var(--color-accent);
+}
+
+.walking-calendar-legend {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+    font-size: 0.85rem;
+}
+
+.walking-calendar-legend svg {
+    width: 20px;
+    height: 20px;
+    color: var(--color-accent);
+}
+
+.walking-calendar-details {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.walking-calendar-details h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+}
+
+.walking-calendar-details ul {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.walking-calendar-details li + li {
+    margin-top: 0.5rem;
+}
+
+.walking-calendar-navigation h3:only-child {
+    margin-inline: auto;
+}
+
+@media (min-width: 480px) {
+    .walking-calendar-grid {
+        gap: 6px;
+    }
+
+    .walking-calendar-day {
+        min-height: 64px;
+    }
+}

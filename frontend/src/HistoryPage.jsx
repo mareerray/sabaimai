@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import MoodChart from "./MoodChart";
 import EnergyChart from "./EnergyChart";
 import SymptomHeatmap from "./SymptomHeatmap";
+import WalkingCalendar from "./WalkingCalendar";
 import "./HistoryPage.css";
 
 const monthFormatter = new Intl.DateTimeFormat("en-GB", {
@@ -70,6 +71,8 @@ export default function HistoryPage() {
             <EnergyChart month={monthKey} />
             <div className="history-chart-spacer" aria-hidden="true"></div>
             <SymptomHeatmap key={monthKey} month={monthKey} />
+            <div className="history-chart-spacer" aria-hidden="true"></div>
+            <WalkingCalendar month={monthKey} />
         </main>
     );
 }

@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 from sqlalchemy import text
 
 from .database import engine
@@ -48,6 +48,20 @@ class CheckInCreate(BaseModel):
     energy: int | None = Field(default=None, ge=1, le=5)
     note: str | None = None
     symptoms: list[SymptomEntryCreate] = Field(default_factory=list, max_length=50)
+
+class WalkingRecord(BaseModel):
+    id: int
+    walk_date: date
+    minutes: int = Field(gt=0)
+    distance_km: float | None = Field(
+        default=None,
+        ge=0,
+        allow_inf_nan=False,
+    )
+
+
+class WalkingResponse(BaseModel):
+    walks: list[WalkingRecord]
 
 # # =========== Utility Functions ===========
 
@@ -333,6 +347,68 @@ def list_symptom_entries(
             "symptoms": [dict(row) for row in symptoms],
             "entries": [dict(row) for row in entries],
         }
+
+@app.get("/walking", response_model=WalkingResponse)
+def list_walking_records(
+    user_id: UUID = Depends(get_current_user_id),
+):
+    owner_id = os.environ.get("WALKING_OWNER_USER_ID", "")
+
+    try:
+        owner_uuid = UUID(owner_id)
+    except ValueError:
+        raise HTTPException(
+            status_code=503,
+            detail="Walking integration is not configured.",
+        )
+
+    if user_id != owner_uuid:
+        raise HTTPException(
+            status_code=403,
+            detail="Walking integration is not available for this account.",
+        )
+
+    tulenkki_url = os.environ.get(
+        "TULENKKI_API_URL", ""
+    ).rstrip("/")
+    integration_key = os.environ.get("TULENKKI_API_KEY", "")
+
+    if not tulenkki_url or not integration_key:
+        raise HTTPException(
+            status_code=503,
+            detail="Walking integration is not configured.",
+        )
+
+    try:
+        response = httpx.get(
+            f"{tulenkki_url}/integrations/sabaimai/walks",
+            headers={
+                "X-API-Key": integration_key,
+            },
+            timeout=httpx.Timeout(60.0, connect=10.0),
+        )
+        response.raise_for_status()
+
+    except httpx.TimeoutException:
+        raise HTTPException(
+            status_code=504,
+            detail="Your walks are taking a little longer to load. Please try again.",
+        )
+
+    except httpx.HTTPError:
+        raise HTTPException(
+            status_code=503,
+            detail="Your walks aren't available right now. Please try again.",
+        )
+
+    try:
+        return WalkingResponse.model_validate(response.json())
+
+    except (ValueError, ValidationError):
+        raise HTTPException(
+            status_code=502,
+            detail="Walking data could not be read. Please try again.",
+        )
 
 
 # # =========== POST ENDPOINTS ===========
