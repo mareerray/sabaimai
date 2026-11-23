@@ -126,6 +126,12 @@
     border-radius: 999px;
     background: #f2b8a0;
     color: #4a3c34;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.breathing-card-action:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
 }
 
 @media (max-width: 800px) {

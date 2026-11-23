@@ -71,6 +71,13 @@
     background: #f2b8a0;
     color: #4a3c34;
     font-size: 1rem;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.breathing-back:hover,
+.breathing-main-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
 }
 
 .breathing-option {

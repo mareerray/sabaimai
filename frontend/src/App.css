@@ -287,11 +287,17 @@ body {
 .welcome-content > button {
   margin-top: 28px;
   padding: 14px 20px;
-  border: 2px solid var(--color-text);
+  border: 1px solid var(--color-text);
   background-color: var(--color-primary);
   color: var(--color-text);
   border-radius: 999px;
   cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.welcome-card button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
 }
 
 /* Preserve space for text on narrow screens */
@@ -398,6 +404,12 @@ body {
   color: var(--color-text);
   font: inherit;
   cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.sign-out-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
 }
 
 .sign-out-button:disabled {
@@ -427,10 +439,12 @@ body {
 
   text-decoration: none;
   cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
 }
 
 .auth-icon-button:hover:not(:disabled) {
-  background: var(--color-primary-soft);
+  transform: translateY(-1px);
+  filter: brightness(1.06);
 }
 
 .auth-icon-button:focus-visible {

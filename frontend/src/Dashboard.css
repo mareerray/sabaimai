@@ -67,6 +67,12 @@
     background: var(--color-surface);
     color: var(--color-text);
     text-decoration: none;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.dashboard-history-link:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
 }
 
 .dashboard-history-link:focus-visible {

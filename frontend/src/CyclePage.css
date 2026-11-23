@@ -29,9 +29,15 @@
     min-height: 44px;
     padding: 0 16px;
     border-radius: 999px;
-    border: 1px solid #e8d5c8;
-    background: #fdf7f2;
-    color: #5c4a40;
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text);
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.cycle-month-nav button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
 }
 
 .cycle-summary {

@@ -41,6 +41,12 @@
     font: inherit;
     font-size: 0.875rem;
     cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.member-signout:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
 }
 
 .member-signout:disabled {
