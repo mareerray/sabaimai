@@ -138,7 +138,7 @@ export default function WaterIntake({
                 Each glass is 250 mL. Other drinks count towards hydration too.
             </p>
             <div className="water-glasses" aria-label={`${totalGlasses} glasses of water today`}>
-                {Array.from({ length: 10 }).map((_, index) => (
+                {Array.from({ length: 12 }).map((_, index) => (
                     <img
                         key={index}
                         src="/water-glass.png"
