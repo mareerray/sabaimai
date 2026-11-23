@@ -241,6 +241,7 @@ export default function EnergyChart({ month }) {
                                             strokeWidth: 1.5,
                                         }}
                                         activeDot={{ r: 6 }}
+                                        connectNulls
                                     />
                                 </LineChart>
                             </ResponsiveContainer>

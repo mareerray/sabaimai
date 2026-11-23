@@ -42,9 +42,9 @@ export default function DashboardPage() {
 
                 <MoodChart />
                 <EnergyChart />
-                <SymptomHeatmap />
                 <SleepChart />
                 <SleepEnergyChart />
+                <SymptomHeatmap />
                 <WalkingCalendar />
 
             </div>

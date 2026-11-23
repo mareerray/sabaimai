@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../supabaseClient";
 
-export default function useSleepLogs(days = 7, refreshKey = 0) {
+export default function useSleepLogs(days = 7, refreshKey = 0, month = null) {
     const [logs, setLogs] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -20,8 +20,9 @@ export default function useSleepLogs(days = 7, refreshKey = 0) {
                     throw new Error("Please sign in again to view your sleep.");
                 }
 
+                const query = month ? `month=${month}` : `days=${days}`;
                 const response = await fetch(
-                    `${import.meta.env.VITE_API_URL}/sleep-logs?days=${days}`,
+                    `${import.meta.env.VITE_API_URL}/sleep-logs?${query}`,
                     {
                         headers: {
                             Authorization: `Bearer ${data.session.access_token}`,
@@ -49,7 +50,7 @@ export default function useSleepLogs(days = 7, refreshKey = 0) {
         return () => {
             ignore = true;
         };
-    }, [days, refreshKey, retryKey]);
+    }, [days, month, refreshKey, retryKey]);
 
     return { logs, loading, error, retry: () => setRetryKey((n) => n + 1) };
 }

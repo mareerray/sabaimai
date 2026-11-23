@@ -119,6 +119,7 @@
     max-width: 100%;
     min-width: 0;
     overflow-x: auto;
+    scrollbar-color: #827296 var(--color-lilac-pale);
 }
 
 .mood-chart-canvas.history-chart-wide {
