@@ -397,24 +397,34 @@ def list_walking_records(
     user_id: UUID = Depends(get_current_user_id),
 ):
     owner_id = os.environ.get("WALKING_OWNER_USER_ID", "")
+    demo_id = os.environ.get("WALKING_DEMO_USER_ID", "")
 
     try:
         owner_uuid = UUID(owner_id)
+        demo_uuid = UUID(demo_id) if demo_id else None
     except ValueError:
         raise HTTPException(
             status_code=503,
             detail="Walking integration is not configured.",
         )
 
-    if user_id != owner_uuid:
+    if demo_uuid == owner_uuid:
+        raise HTTPException(
+            status_code=503,
+            detail="Walking integration accounts must be separate.",
+        )
+
+    if user_id == owner_uuid:
+        walking_account = "owner"
+    elif demo_uuid is not None and user_id == demo_uuid:
+        walking_account = "demo"
+    else:
         raise HTTPException(
             status_code=403,
             detail="Walking integration is not available for this account.",
         )
 
-    tulenkki_url = os.environ.get(
-        "TULENKKI_API_URL", ""
-    ).rstrip("/")
+    tulenkki_url = os.environ.get("TULENKKI_API_URL", "").rstrip("/")
     integration_key = os.environ.get("TULENKKI_API_KEY", "")
 
     if not tulenkki_url or not integration_key:
@@ -426,6 +436,7 @@ def list_walking_records(
     try:
         response = httpx.get(
             f"{tulenkki_url}/integrations/sabaimai/walks",
+            params={"account": walking_account},
             headers={
                 "X-API-Key": integration_key,
             },
@@ -453,7 +464,6 @@ def list_walking_records(
             status_code=502,
             detail="Walking data could not be read. Please try again.",
         )
-
 
 # # =========== POST ENDPOINTS ===========
 

@@ -2,6 +2,9 @@ import { useState } from "react";
 import { supabase } from "./supabaseClient";
 import "./AuthForm.css";
 
+const DEMO_EMAIL = import.meta.env.VITE_DEMO_EMAIL;
+const DEMO_PASSWORD = import.meta.env.VITE_DEMO_PASSWORD;
+
 export default function AuthForm() {
     const [isSignUp, setIsSignUp] = useState(false);
     const [email, setEmail] = useState("");
@@ -40,6 +43,40 @@ export default function AuthForm() {
             } else {
                 setMessage("You're signed in. Welcome to SabaiMai.");
             }
+        } catch {
+            setError("We couldn't connect just now. Would you like to try again?");
+        } finally {
+            setIsLoading(false);
+        }
+    }
+
+    async function handleDemoSignIn() {
+        if (isLoading) return;
+
+        setMessage("");
+        setError("");
+
+        if (!DEMO_EMAIL || !DEMO_PASSWORD) {
+            setError("The demo isn't available just now.");
+            return;
+        }
+
+        setIsLoading(true);
+
+        try {
+            const { error: authError } =
+                await supabase.auth.signInWithPassword({
+                    email: DEMO_EMAIL,
+                    password: DEMO_PASSWORD,
+                });
+
+            if (authError) {
+                setError("We couldn't open the demo just now. Please try again.");
+                return;
+            }
+
+            setPassword("");
+            setMessage("You're signed in to the demo.");
         } catch {
             setError("We couldn't connect just now. Would you like to try again?");
         } finally {
@@ -97,6 +134,24 @@ export default function AuthForm() {
                             : "Sign in"}
                 </button>
             </form>
+
+            {!isSignUp && (
+                <div className="auth-demo">
+                    <button
+                        type="button"
+                        className="auth-demo-button"
+                        onClick={handleDemoSignIn}
+                        disabled={isLoading}
+                    >
+                        Try demo
+                    </button>
+
+                    <p>
+                        Explore with fictional sample data.
+                        Please don't enter personal information.
+                    </p>
+                </div>
+            )}
 
             {message && <p role="status">{message}</p>}
             {error && <p role="alert">{error}</p>}
