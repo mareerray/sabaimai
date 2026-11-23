@@ -1,0 +1,302 @@
+.water-shelf-panel {
+    min-width: 0;
+
+    --water-aqua: #a3d5df;
+    --water-aqua-light: #c3e6ea;
+    --water-lavender: #84709a;
+    --water-peach: #f9ded3;
+    --water-cream: #fff3eb;
+    --water-blush-light: #f8e7ef;
+    --water-ink: #55465f;
+}
+
+.water-shelf-panel {
+    min-width: 0;
+}
+
+.water-shelf-header h2 {
+    margin: 0 0 0.4rem;
+}
+
+.water-shelf-month {
+    display: block;
+    justify-self: center;
+    margin-top: 0.35rem;
+    color: var(--color-text);
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.water-shelf-header p {
+    margin: 0;
+    color: var(--color-text-muted, #687166);
+    line-height: 1.6;
+}
+
+.water-shelf-caption {
+    margin: 1.5rem 0 0.5rem;
+    color: var(--color-text-muted, #687166);
+    font-size: 0.875rem;
+}
+
+.water-shelf-collection {
+    width: 100%;
+    min-width: 0;
+}
+
+.water-shelf-row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    position: relative;
+    padding: 0.65rem 0 0.8rem;
+    margin-bottom: 0.35rem;
+}
+
+.water-shelf-row::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0.65rem;
+    left: 0;
+    height: 4px;
+    border-radius: 999px;
+    background: #d8c8b0;
+    box-shadow: 0 3px 5px rgb(97 77 49 / 6%);
+    pointer-events: none;
+}
+
+.water-shelf-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 100px;
+    padding: 0.35rem 0 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-text, #424c43);
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.water-shelf-day:hover:not(:disabled) {
+    background: rgb(131 170 160 / 10%);
+}
+
+.water-shelf-day[aria-pressed="true"] {
+    background: rgb(131 170 160 / 15%);
+}
+
+.water-shelf-day:focus-visible {
+    outline: 2px solid #55786c;
+    outline-offset: -2px;
+}
+
+.water-shelf-date {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.water-shelf-day.is-today .water-shelf-date {
+    border-color: #78988b;
+    background: #edf2e9;
+}
+
+.water-shelf-glass,
+.water-shelf-placeholder {
+    display: block;
+    width: clamp(22px, 5.5vw, 42px);
+    height: 56px;
+    box-sizing: border-box;
+}
+
+.water-shelf-glass {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1.5px solid #b9c3b8;
+    border-top-color: #a9b7aa;
+    border-radius: 3px 3px 9px 9px;
+    background: #f4f5ee;
+    transform: perspective(120px) rotateX(-8deg);
+}
+
+.water-shelf-fill {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    border-top: 2px solid #78a497;
+    border-radius: 40% 35% 0 0 / 4px 4px 0 0;
+    background: #a3c1b5;
+}
+
+.water-shelf-count {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    color: #344b40;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.water-shelf-day:not(.has-log) .water-shelf-glass {
+    border-color: #d0d4c9;
+    background: transparent;
+}
+
+.water-shelf-day:not(.has-log) .water-shelf-count {
+    color: #7b8277;
+}
+
+.water-shelf-day.is-future {
+    color: #85897e;
+    cursor: default;
+}
+
+.water-shelf-detail {
+    min-height: 2.8em;
+    margin: 1rem 0 0.5rem;
+    color: var(--color-text, #424c43);
+    line-height: 1.5;
+}
+
+.water-shelf-note {
+    margin: 0;
+    color: var(--color-text-muted, #687166);
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.water-shelf-retry {
+    min-height: 44px;
+    padding: 0.6rem 1rem;
+    border: 1px solid #b9c3b8;
+    border-radius: 10px;
+    background: #f4f5ee;
+    color: #424c43;
+    font: inherit;
+    cursor: pointer;
+}
+
+@media (min-width: 600px) {
+    .water-shelf-day {
+        min-height: 120px;
+    }
+
+    .water-shelf-glass,
+    .water-shelf-placeholder {
+        width: 42px;
+        height: 72px;
+    }
+
+    .water-shelf-date {
+        font-size: 0.875rem;
+    }
+
+    .water-shelf-count {
+        font-size: 0.95rem;
+    }
+}
+
+/* Warm shelves that match the dashboard illustration. */
+.water-shelf-panel .water-shelf-row::after {
+    background: var(--water-peach);
+    box-shadow: 0 3px 5px rgb(132 112 154 / 8%);
+}
+
+/* Peach-cream glass with a lavender outline. */
+.water-shelf-panel .water-shelf-glass {
+    border: 2px solid var(--water-lavender);
+    border-radius: 5px 5px 11px 11px;
+    background: var(--water-cream);
+    box-shadow: inset 3px 0 0 var(--water-peach);
+}
+
+/* Aqua water and a lighter curved surface. */
+.water-shelf-panel .water-shelf-fill {
+    right: 2px;
+    left: 2px;
+    bottom: 2px;
+    max-height: calc(100% - 5px);
+    border-top: 3px solid var(--water-aqua-light);
+    border-radius: 45% 45% 7px 7px / 5px 5px 7px 7px;
+    background: var(--water-aqua);
+}
+
+/* A small reflection, like the dashboard glass. */
+.water-shelf-panel .has-log .water-shelf-glass::after {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 4px;
+    z-index: 1;
+    width: 3px;
+    height: 13px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 85%);
+    pointer-events: none;
+}
+
+/* Keep the exact total readable above the water. */
+.water-shelf-panel .water-shelf-count {
+    z-index: 2;
+    color: var(--water-ink);
+}
+
+/* Unlogged days remain visually quieter. */
+.water-shelf-panel
+    .water-shelf-day:not(.has-log)
+    .water-shelf-glass {
+    border-color: #c7bdcf;
+    background: #fff8f3;
+    box-shadow: inset 2px 0 0 #f6e8df;
+}
+
+.water-shelf-panel
+    .water-shelf-day:not(.has-log)
+    .water-shelf-count {
+    color: #81718b;
+}
+
+/* Gentle interaction colours. */
+.water-shelf-panel .water-shelf-day:hover:not(:disabled) {
+    background: #f0eaf5;
+}
+
+.water-shelf-panel .water-shelf-day[aria-pressed="true"] {
+    background: var(--water-blush-light);
+}
+
+.water-shelf-panel .water-shelf-day:focus-visible {
+    outline-color: var(--water-lavender);
+}
+
+.water-shelf-panel .water-shelf-day.is-today .water-shelf-date {
+    border-color: var(--water-lavender);
+    background: #f0eaf5;
+    color: var(--water-ink);
+}
+
+.water-shelf-panel .water-shelf-retry {
+    border-color: var(--water-lavender);
+    background: var(--water-cream);
+    color: var(--water-ink);
+}

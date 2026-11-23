@@ -6,6 +6,7 @@ import SymptomHeatmap from "./SymptomHeatmap";
 import WalkingCalendar from "./WalkingCalendar";
 import SleepChart from "./SleepChart";
 import SleepEnergyChart from "./SleepEnergyChart";
+import WaterShelf from "./WaterShelf";
 import "./HistoryPage.css";
 
 const monthFormatter = new Intl.DateTimeFormat("en-GB", {
@@ -77,6 +78,8 @@ export default function HistoryPage() {
             <SleepEnergyChart month={monthKey} />
             <div className="history-chart-spacer" aria-hidden="true"></div>
             <SymptomHeatmap key={monthKey} month={monthKey} />
+            <div className="history-chart-spacer" aria-hidden="true"></div>
+            <WaterShelf month={monthKey} />
             <div className="history-chart-spacer" aria-hidden="true"></div>
             <WalkingCalendar month={monthKey} />
         </main>

@@ -136,6 +136,8 @@ def health_check():
 
 # # =========== GET ENDPOINTS ===========
 
+HELSINKI = ZoneInfo("Europe/Helsinki")
+
 @app.get("/check_ins")
 def list_check_ins(
     user_id: UUID = Depends(get_current_user_id),
@@ -169,6 +171,48 @@ def get_today_water_total(
         )
 
         return dict(result.mappings().one())
+
+@app.get("/water-logs")
+def list_water_history(
+    month: str = Query(pattern=r"^\d{4}-\d{2}$"),
+    user_id: UUID = Depends(get_current_user_id),
+):
+    try:
+        first_day = date.fromisoformat(f"{month}-01")
+        end_day = (first_day + timedelta(days=32)).replace(day=1)
+    except (ValueError, OverflowError):
+        raise HTTPException(
+            status_code=422,
+            detail="Please choose a valid month in YYYY-MM format.",
+        )
+
+    start = datetime.combine(first_day, time.min, tzinfo=HELSINKI)
+    end = datetime.combine(end_day, time.min, tzinfo=HELSINKI)
+
+    with engine.connect() as conn:
+        result = conn.execute(
+            text("""
+                SELECT
+                    CAST(
+                        logged_at AT TIME ZONE 'Europe/Helsinki'
+                        AS date
+                    ) AS logged_date,
+                    SUM(amount_glasses) AS total_glasses
+                FROM public.water_logs
+                WHERE user_id = :user_id
+                    AND logged_at >= :start
+                    AND logged_at < :end
+                GROUP BY 1
+                ORDER BY 1
+            """),
+            {
+                "user_id": user_id,
+                "start": start,
+                "end": end,
+            },
+        )
+
+        return [dict(row) for row in result.mappings().all()]
 
 @app.get("/bleeding-logs")
 def list_bleeding_logs(
@@ -278,7 +322,6 @@ def list_symptoms(
         return [dict(row) for row in result.mappings().all()]
     
 
-HELSINKI = ZoneInfo("Europe/Helsinki")
 
 
 @app.get("/symptom-entries")
