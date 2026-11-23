@@ -12,6 +12,7 @@ import {
 } from "recharts";
 import { supabase } from "./supabaseClient";
 import useSleepLogs from "./components/useSleepLogs";
+import { ENERGY_LABELS } from "./components/energyLabels";
 import {
     addDays,
     formatDuration,
@@ -20,9 +21,10 @@ import {
 } from "./components/sleepFormat";
 import "./EnergyChart.css";
 
-const DAYS_SHOWN = 14;
+const SLEEP_NAME = "Sleep the night before";
 
 export default function SleepEnergyChart({ refreshKey = 0 }) {
+    const [days, setDays] = useState(7);
     const {
         logs: sleep,
         loading,
@@ -68,24 +70,25 @@ export default function SleepEnergyChart({ refreshKey = 0 }) {
         };
     }, [refreshKey]);
 
-    // average energy per day
+    // first energy check-in of each day (oldest first, keep the first one)
     const energyByDay = {};
-    checkIns.forEach((c) => {
-        if (c.energy == null) return;
-        const day = toLocalDay(c.created_at);
-        (energyByDay[day] ??= []).push(c.energy);
-    });
+    [...checkIns]
+        .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))
+        .forEach((c) => {
+            if (c.energy == null) return;
+            const day = toLocalDay(c.created_at);
+            if (!(day in energyByDay)) energyByDay[day] = c.energy;
+        });
 
-    // night of day D shown on day D + 1
+    // night of day D is shown on day D + 1
     const sleepByWakeDay = {};
     sleep.forEach((s) => {
         sleepByWakeDay[addDays(s.bedtime_date, 1)] = s;
     });
 
     const today = toLocalDay(new Date());
-    const data = Array.from({ length: DAYS_SHOWN }, (_, i) => {
-        const day = addDays(today, -(DAYS_SHOWN - 1 - i));
-        const energyList = energyByDay[day];
+    const data = Array.from({ length: days }, (_, i) => {
+        const day = addDays(today, -(days - 1 - i));
         const sleepRow = sleepByWakeDay[day];
 
         return {
@@ -93,13 +96,13 @@ export default function SleepEnergyChart({ refreshKey = 0 }) {
             label: shortDate(day),
             hours: sleepRow ? sleepRow.hours : null,
             duration_minutes: sleepRow ? sleepRow.duration_minutes : null,
-            energy: energyList
-                ? Math.round(
-                      (energyList.reduce((a, b) => a + b, 0) / energyList.length) * 10
-                  ) / 10
-                : null,
+            energy: energyByDay[day] ?? null,
         };
     });
+
+    const maxHours = Math.max(0, ...data.map((d) => d.hours ?? 0));
+    const hoursTop = maxHours > 10 ? 15 : 10;
+    const hoursTicks = [0, 1, 2, 3, 4, 5].map((i) => (i * hoursTop) / 5);
 
     const hasAny = data.some((d) => d.hours !== null || d.energy !== null);
     const error = sleepError || energyError;
@@ -109,7 +112,21 @@ export default function SleepEnergyChart({ refreshKey = 0 }) {
             className="dashboard-panel dashboard-panel-wide energy-chart-panel"
             aria-labelledby="sleep-energy-heading"
         >
-            <h2 id="sleep-energy-heading">Sleep and energy together</h2>
+            <div className="energy-chart-header">
+                <h2 id="sleep-energy-heading">Sleep and energy together</h2>
+                <div className="energy-chart-range" role="group" aria-label="Date range">
+                    {[7, 30].map((range) => (
+                        <button
+                            key={range}
+                            type="button"
+                            aria-pressed={days === range}
+                            onClick={() => setDays(range)}
+                        >
+                            {range} days
+                        </button>
+                    ))}
+                </div>
+            </div>
 
             {loading ? (
                 <p role="status">Gathering your sleep and energy…</p>
@@ -134,6 +151,7 @@ export default function SleepEnergyChart({ refreshKey = 0 }) {
                                 margin={{ top: 16, right: 8, bottom: 8, left: 0 }}
                             >
                                 <CartesianGrid
+                                    yAxisId="energy"
                                     vertical={false}
                                     stroke="var(--color-border)"
                                     strokeDasharray="3 5"
@@ -148,8 +166,8 @@ export default function SleepEnergyChart({ refreshKey = 0 }) {
                                 />
                                 <YAxis
                                     yAxisId="sleep"
-                                    domain={[0, 12]}
-                                    ticks={[0, 4, 8, 12]}
+                                    domain={[0, hoursTop]}
+                                    ticks={hoursTicks}
                                     unit="h"
                                     width={40}
                                     axisLine={false}
@@ -161,36 +179,33 @@ export default function SleepEnergyChart({ refreshKey = 0 }) {
                                     orientation="right"
                                     domain={[0, 5]}
                                     ticks={[1, 2, 3, 4, 5]}
-                                    width={28}
+                                    tickFormatter={(value) => ENERGY_LABELS[value]}
+                                    width={72}
                                     axisLine={false}
                                     tickLine={false}
                                     tick={{ fontSize: 12 }}
                                 />
                                 <Tooltip
                                     formatter={(value, name, item) =>
-                                        name === "Sleep the night before"
-                                            ? [
-                                                formatDuration(
-                                                    item.payload.duration_minutes
-                                                ),
-                                                name,
-                                            ]
-                                            : [value, name]
+                                        name === SLEEP_NAME
+                                            ? [formatDuration(item.payload.duration_minutes), name]
+                                            : [ENERGY_LABELS[value], "Energy"]
                                     }
                                 />
                                 <Legend />
                                 <Bar
                                     yAxisId="sleep"
                                     dataKey="hours"
-                                    name="Sleep the night before"
+                                    name={SLEEP_NAME}
                                     fill="var(--color-accent)"
-                                    fillOpacity={0.55}
+                                    fillOpacity={0.85}
                                     radius={[6, 6, 0, 0]}
                                 />
                                 <Line
+                                    type="monotone"
                                     yAxisId="energy"
                                     dataKey="energy"
-                                    name="Energy (1–5)"
+                                    name="Energy"
                                     stroke="var(--color-text)"
                                     strokeWidth={2}
                                     dot={{
@@ -199,7 +214,6 @@ export default function SleepEnergyChart({ refreshKey = 0 }) {
                                             stroke: "var(--color-text)",
                                             strokeWidth: 1.5,
                                         }}
-                                        activeDot={{ r: 5 }}
                                     connectNulls={false}
                                 />
                             </ComposedChart>
@@ -207,8 +221,8 @@ export default function SleepEnergyChart({ refreshKey = 0 }) {
                     </div>
                     <p className="energy-chart-note">
                         Each bar is the sleep from the night before that day. The
-                        line is your average energy. Gaps simply mean nothing was
-                        logged.
+                        dot is your first energy check-in of the day. Gaps simply
+                        mean nothing was logged.
                     </p>
                 </>
             )}

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { formatMonthAxisDate, getMonthlyPoints } from "./components/checkInMonth";
+import { ENERGY_LABELS } from "./components/energyLabels";
 import {
-    Bar,
-    BarChart,
+    Line,
+    LineChart,
     CartesianGrid,
     ResponsiveContainer,
     Tooltip,
@@ -11,14 +12,6 @@ import {
 } from "recharts";
 import { supabase } from "./supabaseClient";
 import "./EnergyChart.css";
-
-const ENERGY_LABELS = {
-    1: "Very low",
-    2: "Low",
-    3: "Moderate",
-    4: "High",
-    5: "Very high",
-};
 
 function formatDate(timestamp) {
     return new Date(timestamp).toLocaleDateString(undefined, {
@@ -120,10 +113,10 @@ export default function EnergyChart({ month }) {
     const xDomain = monthly?.domain ?? [start.getTime(), end.getTime()];
 
     const monthTicks = monthly
-    ? [2, 6, 10, 14, 18, 22, 26, 30].map(
-        (day) => monthly.domain[0] + (day - 1) * 86_400_000
-    )
-    : undefined;
+        ? [2, 6, 10, 14, 18, 22, 26, 30].map(
+            (day) => monthly.domain[0] + (day - 1) * 86_400_000
+        )
+        : undefined;
 
     const tickCount = 6;
 
@@ -186,7 +179,7 @@ export default function EnergyChart({ month }) {
                         tabIndex={month ? 0 : undefined}>
                         <div className={`energy-chart-canvas${month ? " history-chart-wide" : ""}`}>
                             <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-                                <BarChart
+                                <LineChart
                                     data={entries}
                                     margin={{ top: 16, right: 16, bottom: 8, left: 0 }}
                                 >
@@ -235,20 +228,27 @@ export default function EnergyChart({ month }) {
                                         }}
                                     />
 
-                                    <Bar
+                                    <Line
+                                        type="monotone"
                                         dataKey="energy"
                                         name="Energy"
-                                        fill="var(--color-accent)"
-                                        radius={[6, 6, 0, 0]}
-                                    // barSize={32}
+                                        stroke="var(--color-text)"
+                                        strokeWidth={2}
+                                        dot={{
+                                            r: 3,
+                                            fill: "var(--color-secondary)",
+                                            stroke: "var(--color-text)",
+                                            strokeWidth: 1.5,
+                                        }}
+                                        activeDot={{ r: 6 }}
                                     />
-                                </BarChart>
+                                </LineChart>
                             </ResponsiveContainer>
                         </div>
                     </div>
                     <p className="energy-chart-note">
-                        Each bar is an energy check-in. Spaces simply mean no
-                        check-in was recorded.
+                        Each dot is an energy check-in. The line connects your check-ins, so a
+    long stretch between dots means nothing was recorded in between.
                     </p>
                 </>
             )}

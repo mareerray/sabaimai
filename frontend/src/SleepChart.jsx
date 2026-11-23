@@ -9,17 +9,32 @@ import {
     YAxis,
 } from "recharts";
 import useSleepLogs from "./components/useSleepLogs";
-import { formatDuration, shortDate } from "./components/sleepFormat";
+import {
+    addDays,
+    formatDuration,
+    shortDate,
+    toLocalDay,
+} from "./components/sleepFormat";
 import "./EnergyChart.css";
 
 export default function SleepChart({ refreshKey = 0 }) {
     const [days, setDays] = useState(7);
     const { logs, loading, error, retry } = useSleepLogs(days, refreshKey);
 
-    const data = logs.map((log) => ({
-        ...log,
-        label: shortDate(log.bedtime_date),
-    }));
+    const byDay = Object.fromEntries(logs.map((log) => [log.bedtime_date, log]));
+    const today = toLocalDay(new Date());
+
+    // one slot for every day in the range, empty days stay blank
+    const data = Array.from({ length: days }, (_, i) => {
+        const day = addDays(today, -(days - 1 - i));
+        const row = byDay[day];
+        return {
+            day,
+            label: shortDate(day),
+            hours: row ? row.hours : null,
+            duration_minutes: row ? row.duration_minutes : null,
+        };
+    });
 
     return (
         <section
@@ -51,7 +66,7 @@ export default function SleepChart({ refreshKey = 0 }) {
                         Try again
                     </button>
                 </div>
-            ) : data.length === 0 ? (
+            ) : logs.length === 0 ? (
                 <p>
                     No sleep logged in this range yet. It will appear here whenever
                     you're ready.
@@ -71,10 +86,11 @@ export default function SleepChart({ refreshKey = 0 }) {
                                 />
                                 <XAxis
                                     dataKey="label"
+                                    interval="preserveStartEnd"
+                                    minTickGap={24}
                                     axisLine={false}
                                     tickLine={false}
                                     tick={{ fontSize: 12 }}
-                                    minTickGap={16}
                                 />
                                 <YAxis
                                     domain={[0, 12]}

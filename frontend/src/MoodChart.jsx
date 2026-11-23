@@ -266,7 +266,7 @@ export default function MoodChart({ month }) {
                                     <Tooltip content={<MoodTooltip />} />
 
                                     <Line
-                                        type="linear"
+                                        type="monotone"
                                         dataKey="mood"
                                         name="Mood"
                                         stroke="var(--color-text)"
