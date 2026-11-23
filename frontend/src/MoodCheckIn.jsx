@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "./supabaseClient";
+import SleepCheckIn from "./SleepCheckIn";
 import "./MoodCheckIn.css";
 
 const MOODS = [
@@ -247,7 +248,7 @@ export default function MoodCheckIn({ onClose }) {
 
     return (
         <section className="mood-checkin">
-
+            
             <h2 className="mood-heading checkin-title">Sabai mai?</h2>
             <form onSubmit={handleSubmit}>
                 {/* ========= Mood selection =========== */}
@@ -431,6 +432,9 @@ export default function MoodCheckIn({ onClose }) {
                     {isSaving ? "Saving…" : saved ? "Saved" : "Save check-in"}
                 </button>
             </form>
+
+            <SleepCheckIn />
+
             {/* ========= Success and Error Messages =========== */}
             {saved && <p>Thanks for checking in 💛.</p>}
             {error && <p role="alert">{error}</p>}

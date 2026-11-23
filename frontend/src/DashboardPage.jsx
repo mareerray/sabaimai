@@ -6,6 +6,8 @@ import WaterIntake from "./WaterIntake";
 import RecentCheckins from "./RecentCheckins";
 import SymptomHeatmap from "./SymptomHeatmap";
 import WalkingCalendar from "./WalkingCalendar";
+import SleepChart from "./SleepChart";
+import SleepEnergyChart from "./SleepEnergyChart";
 import "./Dashboard.css";
 
 export default function DashboardPage() {
@@ -41,6 +43,8 @@ export default function DashboardPage() {
                 <MoodChart />
                 <EnergyChart />
                 <SymptomHeatmap />
+                <SleepChart />
+                <SleepEnergyChart />
                 <WalkingCalendar />
 
             </div>

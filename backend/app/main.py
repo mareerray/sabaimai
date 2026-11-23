@@ -59,9 +59,14 @@ class WalkingRecord(BaseModel):
         allow_inf_nan=False,
     )
 
-
 class WalkingResponse(BaseModel):
     walks: list[WalkingRecord]
+
+class SleepLogCreate(BaseModel):
+    bedtime_date: date | None = None
+    duration_minutes: int = Field(ge=1, le=1440)
+    quality: int | None = Field(default=None, ge=1, le=5)
+    note: str | None = Field(default=None, max_length=500)
 
 # # =========== Utility Functions ===========
 
@@ -348,6 +353,45 @@ def list_symptom_entries(
             "entries": [dict(row) for row in entries],
         }
 
+@app.get("/sleep-logs")
+def list_sleep_logs(
+    days: int = Query(default=7),
+    month: str | None = Query(default=None, pattern=r"^\d{4}-\d{2}$"),
+    user_id: UUID = Depends(get_current_user_id),
+):
+    if month is not None:
+        try:
+            first_day = date.fromisoformat(f"{month}-01")
+        except ValueError:
+            raise HTTPException(status_code=422, detail="Please choose a valid month.")
+        end_day = (first_day + timedelta(days=32)).replace(day=1)
+    else:
+        if days not in (7, 30):
+            raise HTTPException(status_code=422, detail="Choose either 7 or 30 days.")
+        today = datetime.now(HELSINKI).date()
+        first_day = today - timedelta(days=days - 1)
+        end_day = today + timedelta(days=1)
+
+    with engine.connect() as conn:
+        result = conn.execute(
+            text("""
+                SELECT
+                    id,
+                    bedtime_date,
+                    duration_minutes,
+                    CAST(ROUND(duration_minutes / 60.0, 2) AS float) AS hours,
+                    quality,
+                    note
+                FROM public.sleep_logs
+                WHERE user_id = :user_id
+                    AND bedtime_date >= :first_day
+                    AND bedtime_date < :end_day
+                ORDER BY bedtime_date ASC
+            """),
+            {"user_id": user_id, "first_day": first_day, "end_day": end_day},
+        )
+        return [dict(row) for row in result.mappings().all()]
+
 @app.get("/walking", response_model=WalkingResponse)
 def list_walking_records(
     user_id: UUID = Depends(get_current_user_id),
@@ -524,7 +568,42 @@ def save_bleeding_log(
 
         return dict(result.mappings().one())
 
+@app.post("/sleep-logs")
+def save_sleep_log(
+    log: SleepLogCreate,
+    user_id: UUID = Depends(get_current_user_id),
+):
+    bedtime_date = log.bedtime_date or (
+        datetime.now(HELSINKI).date() - timedelta(days=1)
+    )
 
+    with engine.begin() as conn:
+        result = conn.execute(
+            text("""
+                INSERT INTO public.sleep_logs
+                    (user_id, bedtime_date, duration_minutes, quality, note)
+                VALUES
+                    (:user_id, :bedtime_date, :duration_minutes, :quality, :note)
+                ON CONFLICT (user_id, bedtime_date)
+                DO UPDATE SET
+                    duration_minutes = EXCLUDED.duration_minutes,
+                    quality = EXCLUDED.quality,
+                    note = EXCLUDED.note,
+                    updated_at = now()
+                RETURNING
+                    id, bedtime_date, duration_minutes, quality, note
+            """),
+            {
+                "user_id": user_id,
+                "bedtime_date": bedtime_date,
+                "duration_minutes": log.duration_minutes,
+                "quality": log.quality,
+                "note": log.note,
+            },
+        )
+        return dict(result.mappings().one())
+
+    
 # # =========== PUT ENDPOINTS ===========
 
 
@@ -601,4 +680,22 @@ def remove_latest_water_log(
                 detail="No glasses to remove today.",
             )
 
+        return {"removed": True}
+
+@app.delete("/sleep-logs/{bedtime_date}")
+def delete_sleep_log(
+    bedtime_date: date,
+    user_id: UUID = Depends(get_current_user_id),
+):
+    with engine.begin() as conn:
+        result = conn.execute(
+            text("""
+                DELETE FROM public.sleep_logs
+                WHERE user_id = :user_id AND bedtime_date = :bedtime_date
+                RETURNING id
+            """),
+            {"user_id": user_id, "bedtime_date": bedtime_date},
+        )
+        if result.first() is None:
+            raise HTTPException(status_code=404, detail="No sleep entry for that night.")
         return {"removed": True}
