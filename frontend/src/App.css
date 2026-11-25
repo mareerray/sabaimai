@@ -472,3 +472,32 @@ body {
     font-size: 0.75rem;
   }
 }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  color: var(--color-text);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.about-link:hover {
+  background-color: rgba(110, 130, 110, 0.12);
+}
+
+.about-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

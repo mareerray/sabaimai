@@ -1,7 +1,8 @@
 import { Link, Navigate, NavLink, Outlet } from "react-router";
-import { LogOut } from "lucide-react";
 import "./AppLayout.css";
 import {
+    Info,
+    LogOut,
     LayoutDashboard,
     CalendarDays,
     HeartHandshake,
@@ -24,16 +25,29 @@ export default function AppLayout({
                 <Link to="/" className="app-title member-brand">
                     SabaiMai
                 </Link>
+                <div className="member-header-actions">
+                    <Link
+                        to="/about"
+                        className="member-about"
+                        aria-label="About SabaiMai"
+                        title="About SabaiMai"
+                    >
+                        <Info size={18} aria-hidden="true" />
+                        <span>About</span>
+                    </Link>
 
-                <button
-                    type="button"
-                    className="member-signout"
-                    onClick={onSignOut}
-                    disabled={signingOut}
-                >
-                    <LogOut size={18} aria-hidden="true" />
-                    {signingOut && <span>Signing out…</span>}
-                </button>
+                    <button
+                        type="button"
+                        className="member-signout"
+                        onClick={onSignOut}
+                        disabled={signingOut}
+                        aria-label={signingOut ? "Signing out" : "Log out"}
+                        title="Log out"
+                    >
+                        <LogOut size={18} aria-hidden="true" />
+                        {signingOut && <span>Signing out…</span>}
+                    </button>
+                </div>
             </header>
 
             {authError && (

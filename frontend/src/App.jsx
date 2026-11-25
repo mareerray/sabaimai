@@ -6,6 +6,7 @@ import {
   Routes,
   useNavigate,
 } from "react-router";
+import { Info, LogIn, LogOut } from "lucide-react";
 import { supabase } from "./supabaseClient";
 import SignInPage from "./SignInPage";
 import MoodCheckIn from "./MoodCheckIn";
@@ -15,7 +16,7 @@ import DashboardPage from "./DashboardPage";
 import SupportPage from "./Supportpage";
 import BreathingPage from "./BreathingPage";
 import HistoryPage from "./HistoryPage";
-import { LogIn, LogOut } from "lucide-react";
+import AboutPage from "./AboutPage";
 import "./App.css";
 
 function App() {
@@ -77,30 +78,37 @@ function App() {
             {/* ===== SabaiMai header ===== */}
             <header className="app-header">
               <h1 className="app-title">
-                <Link to="/"></Link>SabaiMai</h1>
+                <Link to="/"></Link>
+                SabaiMai
+              </h1>
 
-              {session ? (
-                <button
-                  type="button"
-                  className="auth-icon-button"
-                  onClick={handleSignOut}
-                  disabled={signingOut}
-                  aria-label={signingOut ? "Signing out" : "Sign out"}
-                  title="Sign out"
-                >
-                  <LogOut size={18} aria-hidden="true" />
-                  {/* <span>Sign out</span> */}
-                </button>
-              ) : (
-                <Link
-                  to="/signin" className="auth-icon-button"
-                  aria-label="Sign in"
-                  title="Sign in"
-                >
-                  <LogIn size={18} aria-hidden="true" />
-                  <span>Sign in</span>
-                </Link>
-              )}
+              <div className="header-actions">
+
+                {session ? (
+                  <button
+                    type="button"
+                    className="auth-icon-button"
+                    onClick={handleSignOut}
+                    disabled={signingOut}
+                    aria-label={signingOut ? "Signing out" : "Sign out"}
+                    title="Sign out"
+                  >
+                    <LogOut size={18} aria-hidden="true" />
+                  </button>
+                ) : (
+                  <Link
+                    to="/signin"
+                    className="auth-icon-button"
+                    aria-label="Sign in"
+                    title="Sign in"
+                  >
+                    <LogIn size={18} aria-hidden="true" />
+                    <span>Sign in</span>
+                  </Link>
+                )}
+              </div>
+
+              
 
               {authError && <p role="alert">{authError}</p>}
             </header>
@@ -116,6 +124,10 @@ function App() {
 
               <main className="welcome-card">
                 <div className="welcome-content">
+                <Link to="/about" className="about-link">
+                  <Info size={18} aria-hidden="true" />
+                  <span>About SabaiMai</span>
+                </Link>
                   <h1>A gentle beginning of <br />
                     your new becoming.</h1>
 
@@ -135,6 +147,8 @@ function App() {
           </>
         }
       />
+
+      <Route path="/about" element={<AboutPage />} />
 
       <Route
         path="/signin"
