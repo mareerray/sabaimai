@@ -433,7 +433,7 @@ export default function MoodCheckIn({ onClose }) {
                 </button>
             </form>
 
-            <SleepCheckIn />
+            <SleepCheckIn onSaved={() => setTimeout(onClose, 1500)} />
 
             {/* ========= Success and Error Messages =========== */}
             {saved && <p>Thanks for checking in 💛.</p>}

@@ -19,6 +19,7 @@ export default function SleepCheckIn({ onSaved }) {
 
     async function handleSubmit(event) {
         event.preventDefault();
+        
         setSaving(true);
         setMessage("");
         try {
