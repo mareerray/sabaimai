@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { GiRunningShoe } from "react-icons/gi";
 import { supabase } from "./supabaseClient";
+import { toHelsinkiDay } from "./components/helsinkiTime";
 import "./WalkingCalendar.css";
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -32,7 +33,7 @@ export default function WalkingCalendar({ month: historyMonth }) {
         () => new Date(new Date().getFullYear(), new Date().getMonth(), 1)
     );
     const [selectedDate, setSelectedDate] = useState(
-        () => toDateKey(new Date())
+        () => toHelsinkiDay()
     );
 
     const [walks, setWalks] = useState([]);
@@ -142,7 +143,7 @@ export default function WalkingCalendar({ month: historyMonth }) {
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const cellCount = Math.ceil((firstDayOffset + daysInMonth) / 7) * 7;
 
-    const today = toDateKey(new Date());
+    const today = toHelsinkiDay();
     const monthLabel = displayedMonth.toLocaleDateString("en-GB", {
         month: "long",
         year: "numeric",

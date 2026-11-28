@@ -16,6 +16,19 @@ from typing import Literal
 
 load_dotenv()
 
+HELSINKI = ZoneInfo("Europe/Helsinki")
+
+
+def helsinki_today() -> date:
+    return datetime.now(HELSINKI).date()
+
+
+def helsinki_day_bounds(day: date | None = None):
+    day = day or helsinki_today()
+    start = datetime.combine(day, time.min, tzinfo=HELSINKI)
+    end = datetime.combine(day + timedelta(days=1), time.min, tzinfo=HELSINKI)
+    return start, end
+
 SUPABASE_URL = os.environ["SUPABASE_URL"].rstrip("/")
 SUPABASE_PUBLISHABLE_KEY = os.environ["SUPABASE_PUBLISHABLE_KEY"]
 
@@ -136,8 +149,6 @@ def health_check():
 
 # # =========== GET ENDPOINTS ===========
 
-HELSINKI = ZoneInfo("Europe/Helsinki")
-
 @app.get("/check_ins")
 def list_check_ins(
     user_id: UUID = Depends(get_current_user_id),
@@ -159,15 +170,17 @@ def list_check_ins(
 def get_today_water_total(
     user_id: UUID = Depends(get_current_user_id),
 ):
+    start, end = helsinki_day_bounds()
     with engine.connect() as conn:
         result = conn.execute(
             text("""
                 SELECT COALESCE(SUM(amount_glasses), 0) AS total_glasses
                 FROM public.water_logs
                 WHERE user_id = :user_id
-                AND logged_at >= date_trunc('day', now())
+                    AND logged_at >= :start
+                    AND logged_at < :end
             """),
-            {"user_id": user_id},
+            {"user_id": user_id, "start": start, "end": end},
         )
 
         return dict(result.mappings().one())
@@ -220,7 +233,7 @@ def list_bleeding_logs(
     user_id: UUID = Depends(get_current_user_id),
 ):
     if month is None:
-        month = date.today().strftime("%Y-%m")
+        month = helsinki_today().strftime("%Y-%m")
 
     try:
         month_start = date.fromisoformat(f"{month}-01")
@@ -269,6 +282,8 @@ def list_bleeding_logs(
 def get_daily_quote(
     user_id: UUID = Depends(get_current_user_id),
 ):
+    today = helsinki_today().isoformat()
+
     with engine.connect() as conn:
         result = conn.execute(
             text("""
@@ -278,12 +293,12 @@ def get_daily_quote(
                 ORDER BY
                     md5(
                         CAST(:user_id AS text)
-                        || '-' || CAST(CURRENT_DATE AS text)
+                        || '-' || CAST(:today AS text)
                         || '-' || CAST(id AS text)
                     )
                 LIMIT 1
             """),
-            {"user_id": user_id},
+            {"user_id": user_id, "today": today},
         )
 
         quote = result.mappings().first()
@@ -321,8 +336,6 @@ def list_symptoms(
 
         return [dict(row) for row in result.mappings().all()]
     
-
-
 
 @app.get("/symptom-entries")
 def list_symptom_entries(
@@ -593,8 +606,8 @@ def create_water_log(
 def save_bleeding_log(
     log: CycleLogCreate,
     user_id: UUID = Depends(get_current_user_id),
-):
-    logged_date = log.logged_date or date.today()
+):  
+    logged_date = log.logged_date or helsinki_today()
 
     with engine.begin() as conn:
         result = conn.execute(
@@ -705,6 +718,7 @@ def save_tracked_symptoms(
 def remove_latest_water_log(
     user_id: UUID = Depends(get_current_user_id),
 ):
+    start, end = helsinki_day_bounds()
     with engine.begin() as conn:
         result = conn.execute(
             text("""
@@ -713,16 +727,15 @@ def remove_latest_water_log(
                     SELECT id
                     FROM public.water_logs
                     WHERE user_id = :user_id
-                        AND logged_at >= date_trunc('day', now())
-                        AND logged_at < date_trunc('day', now())
-                            + interval '1 day'
+                        AND logged_at >= :start
+                        AND logged_at < :end
                     ORDER BY logged_at DESC, id DESC
                     LIMIT 1
                 )
                 AND user_id = :user_id
                 RETURNING id
             """),
-            {"user_id": user_id},
+            {"user_id": user_id, "start": start, "end": end},
         )
 
         deleted = result.mappings().first()

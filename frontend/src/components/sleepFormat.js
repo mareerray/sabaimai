@@ -1,16 +1,18 @@
-export const toLocalDay = (value) =>
-    new Date(value).toLocaleDateString("sv-SE"); // gives YYYY-MM-DD
+import { toHelsinkiDay } from "./helsinkiTime";
+
+export const toLocalDay = toHelsinkiDay;
 
 export function addDays(isoDate, amount) {
-    const d = new Date(`${isoDate}T12:00:00`); // noon avoids clock-change issues
-    d.setDate(d.getDate() + amount);
-    return toLocalDay(d);
+    const d = new Date(`${isoDate}T12:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + amount);
+    return d.toISOString().slice(0, 10);
 }
 
 export function shortDate(isoDate) {
-    return new Date(`${isoDate}T12:00:00`).toLocaleDateString(undefined, {
+    return new Date(`${isoDate}T12:00:00Z`).toLocaleDateString(undefined, {
         day: "numeric",
         month: "short",
+        timeZone: "UTC",
     });
 }
 

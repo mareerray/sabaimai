@@ -29,10 +29,12 @@ export default function AboutPage() {
             <section>
                 <h2>How to use SabaiMai</h2>
                 <ul>
-                    <li><strong>Check in:</strong> note your mood and symptoms. Every detail is optional.</li>
-                    <li><strong>Explore your patterns:</strong> look back on your dashboard.</li>
-                    <li><strong>Take a pause:</strong> try a guided breathing exercise.</li>
-                    <li><strong>Find encouragement:</strong> read quotes and articles at your own pace.</li>
+                    <li><strong>Check in:</strong> note your mood, symptoms, and your cycle. Every detail is optional.</li>
+                    <li><strong>Explore your patterns:</strong> look back on your dashboard to see trends and insights.</li>
+                    <li>
+                        <strong>Visit Support:</strong> read today's quote and try a
+                        guided breathing exercise whenever you would like a quiet moment.
+                    </li>
                 </ul>
                 <p>There is no perfect routine. Use what feels helpful.</p>
             </section>

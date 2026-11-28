@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "./supabaseClient";
 import { Droplet } from "lucide-react";
+import { toHelsinkiDay } from "./components/helsinkiTime";
 import "./CyclePage.css";
 
 const LEVELS = [
@@ -23,7 +24,7 @@ function toMonthString(date) {
 }
 
 export default function CyclePage() {
-    const [month, setMonth] = useState(() => toMonthString(new Date()));
+    const [month, setMonth] = useState(() => toHelsinkiDay().slice(0, 7));
     const [cycleData, setCycleData] = useState(null);
     const [selectedDate, setSelectedDate] = useState(null);
     const [isLoading, setIsLoading] = useState(true);

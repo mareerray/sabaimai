@@ -26,13 +26,6 @@ const SEVERITIES = [
     { value: 3, label: "Severe", icon: "▇" },
 ];
 
-function getLocalDateString() {
-    const now = new Date();
-    const month = String(now.getMonth() + 1).padStart(2, "0");
-    const day = String(now.getDate()).padStart(2, "0");
-    return `${now.getFullYear()}-${month}-${day}`;
-}
-
 export default function MoodCheckIn({ onClose }) {
     const [mood, setMood] = useState(null);
     const [energy, setEnergy] = useState(null);
@@ -192,7 +185,6 @@ export default function MoodCheckIn({ onClose }) {
                         body: JSON.stringify({
                             bleeding_level: bleeding,
                             cycle_note: cycleNote.trim() || null,
-                            logged_date: getLocalDateString(),
                         }),
                     }
                 );

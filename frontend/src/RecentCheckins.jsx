@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Droplet } from "lucide-react";
 import { supabase } from "./supabaseClient";
 import { MOODS, ENERGY } from "./components/todayEmoji";
+import { toHelsinkiDay } from "./components/helsinkiTime";
 import "./RecentCheckins.css";
 
 const CYCLE_LABELS = {
@@ -20,10 +21,7 @@ const DROP_COUNT = {
 };
 
 function getLocalDateString(date) {
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-
-    return `${date.getFullYear()}-${month}-${day}`;
+    return toHelsinkiDay(date);
 }
 
 function formatDate(date) {
