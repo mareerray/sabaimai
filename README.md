@@ -20,6 +20,29 @@ optional, and there is no pressure to track perfectly.
 > SabaiMai is a wellness tool, not a medical service. It does not
 > diagnose or replace advice from a healthcare professional.
 
+<table>
+  <tr>
+    <th align="center">Welcome</th>
+    <th align="center">Check-in</th>
+    <th align="center">Dashboard</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/sabaimai-mobile-welcome.png" alt="Welcome" width="220"></td>
+    <td align="center"><img src="docs/screenshots/sabaimai-mobile-checkin.png" alt="Check-in" width="220"></td>
+    <td align="center"><img src="docs/screenshots/sabaimai-mobile-dashboard.png" alt="Dashboard" width="220"></td>
+  </tr>
+  <tr>
+    <th align="center">History</th>
+    <th align="center">Cycle</th>
+    <th align="center">Support</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/sabaimai-mobile-history.png" alt="History" width="220"></td>
+    <td align="center"><img src="docs/screenshots/sabaimai-mobile-cycle.png" alt="Cycle" width="220"></td>
+    <td align="center"><img src="docs/screenshots/sabaimai-mobile-support.png" alt="Support" width="220"></td>
+  </tr>
+</table>
+
 ## Features
 
 - **Accounts:** sign in with Supabase Auth
